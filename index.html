@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美國 2026 年 11 月 CPI 深度解析與 12 月通膨預測</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-outer: #050811;
+      --bg-slide: #0B1120;
+      --bg-card: #131C31;
+      --bg-card-alt: #18233C;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-blue: #38BDF8;
+      --accent-indigo: #818CF8;
+      --accent-red: #F87171;
+      --accent-green: #34D399;
+      --accent-amber: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 16:9 Stage Wrapper */
+    #viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #deck {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.08), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(129, 140, 248, 0.07), transparent 45%),
+                  var(--bg-slide);
+      border-radius: 12px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--border);
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 36px 48px 54px 48px;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .slide-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .card-highlight {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(19, 28, 49, 0.95));
+      border: 1px solid var(--border-strong);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* Typography helpers */
+    .c-blue { color: var(--accent-blue); }
+    .c-red { color: var(--accent-red); }
+    .c-green { color: var(--accent-green); }
+    .c-amber { color: var(--accent-amber); }
+    .c-indigo { color: var(--accent-indigo); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-red { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.35); }
+    .badge-green { background: rgba(52, 211, 153, 0.16); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .badge-blue { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-amber { background: rgba(251, 191, 36, 0.16); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    /* Cover Slide Specific */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 0 8px 0;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-course {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+    }
+
+    .cover-hero {
+      margin: 18px 0 10px 0;
+    }
+
+    .cover-hero h1 {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #FFFFFF 0%, #BAE6FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .cover-hero p {
+      font-size: 18px;
+      color: var(--text-sub);
+      max-width: 820px;
+      line-height: 1.5;
+    }
+
+    .kpi-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Prompt Box */
+    .prompt-bar {
+      background: rgba(15, 23, 42, 0.9);
+      border-left: 4px solid var(--accent-blue);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prompt-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Table */
+    table.macro-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.macro-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    table.macro-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    table.macro-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.macro-table .num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    ul.clean-list li strong {
+      color: var(--text-main);
+    }
+
+    /* Step Flow */
+    .step-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      position: relative;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Chart containers */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: rgba(8, 13, 25, 0.92);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 20;
+    }
+
+    .nav-left {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--accent-blue);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-blue);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      min-width: 44px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="deck">
+
+      <!-- ==================== COVER SLIDE ==================== -->
+      <section class="slide active" data-title="封面">
+        <div class="cover-wrap">
+          <div class="cover-top">
+            <div class="cover-course">AI 與經濟分析 · 期末成果發表</div>
+            <div class="badge badge-blue">2026 年 12 月 10 日 BLS 官方發布</div>
+          </div>
+
+          <div class="cover-hero">
+            <h1>美國 2026 年 11 月 CPI 深度解析<br>與 12 月通膨走勢預測</h1>
+            <p>結合 AI 即時財經判讀、經濟學基期與傳導機制檢驗，以及「細項權重 × 高頻領先指標」加權預測模型，拆解表層降溫與底層黏性的結構分歧。</p>
+          </div>
+
+          <div class="grid-4">
+            <div class="kpi-card">
+              <div class="kpi-label">整體 CPI 年增率 (Headline YoY)</div>
+              <div class="kpi-value c-amber">3.7%</div>
+              <div class="kpi-sub">符合預期 3.7%｜連七月高於警戒線</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">整體 CPI 月增率 (Headline MoM)</div>
+              <div class="kpi-value c-green">-0.1%</div>
+              <div class="kpi-sub">前值 +0.4%｜汽油單月重挫 -8.6%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">核心 CPI 年增率 (Core YoY)</div>
+              <div class="kpi-value c-red">2.9%</div>
+              <div class="kpi-sub">9 月前值 2.6%｜受低基期墊高逼近 3%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">核心 CPI 月增率 (Core MoM)</div>
+              <div class="kpi-value c-blue">+0.2%</div>
+              <div class="kpi-sub">打破連三月 +0.3% 僵局｜略優預期</div>
+            </div>
+          </div>
+
+          <div class="cover-footer">
+            <div>報告組別：第 ___ 組 ｜ 組員：請填寫組員姓名</div>
+            <div>資料來源：U.S. BLS · EIA · AAA · Cleveland Fed Nowcast ｜ 下期公布：2027/01/13</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 1: AI 的看法 ==================== -->
+      <section class="slide" data-title="(1) AI 的看法">
+        <div class="slide-header">
+          <div>
+            <span class="tag">SECTION 01 · AI PERSPECTIVE</span>
+            <h2 class="slide-title">AI 的看法：表層能源降溫，但底層通膨黏性仍在</h2>
+            <p class="slide-subtitle">透過結構化 Prompt 引導 AI 拆解 BLS 11 月報告核心結構與金融市場即時反應</p>
+          </div>
+          <div class="header-meta">
+            <div>指標月份：2026 年 11 月</div>
+            <div>資料來源：U.S. BLS / FOMC</div>
+          </div>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-label">PROMPT 指令</span>
+          <span>「請依據美國勞工統計局（BLS）2026 年 11 月 CPI 報告，拆解整體與核心細項月增率變化、主要驅動項目，以及對聯準會（Fed）利率路徑與股市的即時影響。」</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; flex: 1; min-height: 0;">
+          <div class="grid-2" style="gap: 14px;">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:15px;">1. 表層降溫、底層仍黏</strong>
+                <span class="badge badge-amber">結構分歧</span>
+              </div>
+              <p style="font-size:13.5px; color:var(--text-sub); line-height:1.55;">
+                整體月增率由 10 月 <strong class="c-amber">+0.4%</strong> 轉負為 <strong class="c-green">-0.1%</strong>；但核心年增率仍攀升至 <strong class="c-red">2.9%</strong>，離 2% 目標仍遠。
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:15px;">2. 能源成最大降溫功臣</strong>
+                <span class="badge badge-green">外生壓抑</span>
+              </div>
+              <p style="font-size:13.5px; color:var(--text-sub); line-height:1.55;">
+                能源指數單月大跌 <strong class="c-green">-4.6%</strong>，其中汽油重挫 <strong class="c-green">-8.6%</strong>、天然氣跌 -1.7%，幾乎獨力壓低整體 CPI。
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:15px;">3. 食品與住房壓力未消</strong>
+                <span class="badge badge-red">剛性支撐</span>
+              </div>
+              <p style="font-size:13.5px; color:var(--text-sub); line-height:1.55;">
+                食品連兩月月增 <strong class="c-red">+0.5%</strong>；最大權重項目住房（Shelter）月增 <strong class="c-red">+0.4%</strong>（較 10 月 +0.3% 加速），外宿大漲 +4.3%。
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:15px;">4. 市場重估鷹派升息風險</strong>
+                <span class="badge badge-red">風險定價</span>
+              </div>
+              <p style="font-size:13.5px; color:var(--text-sub); line-height:1.55;">
+                繼 Fed 12/9 升息 1 碼至 4.00%–4.25% 後，市場對 2027/1 再升息押注反升至 <strong class="c-red">78%</strong>，那斯達克當日重挫 3.0%。
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column;">
+            <div style="font-size:15px; font-weight:700; margin-bottom:4px;">2026 年 11 月主要細項月增率 (MoM %)</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">滑鼠懸停可檢視精確數值（單位：%）</div>
+            <div class="chart-wrap">
+              <canvas id="chartPage1"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: 自己的看法 ==================== -->
+      <section class="slide" data-title="(2) 自己的看法">
+        <div class="slide-header">
+          <div>
+            <span class="tag">SECTION 02 · OUR PERSPECTIVE</span>
+            <h2 class="slide-title">我們的看法：AI 忽略了「基期錯覺」與「融資傳導鏈」</h2>
+            <p class="slide-subtitle">從統計基期結構與 AI 產業資本支出視角，提出對 AI 觀點的補充與深層解讀</p>
+          </div>
+          <div class="header-meta">
+            <div>獨立思考 · 盲點檢驗</div>
+            <div>結合總經與產業脈絡</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; flex: 1; min-height: 0;">
+          <div style="display:flex; flex-direction:column; gap: 14px;">
+            <div class="card card-highlight" style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:17px; color:var(--accent-blue);">盲點一：核心 YoY 跳升至 2.9% 是「基期斷層」錯覺</strong>
+                <span class="badge badge-blue">反駁表層恐慌</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>AI 的表層解讀：</strong>看到核心 CPI 年增率從 9 月的 2.6% 跳升至 2.9%，便直接解讀為「核心通膨惡化」。</li>
+                <li><strong>我們的深度檢驗：</strong>2025 年底因美國政府關門（Lapse in Appropriations），BLS 缺失 2025/10 數據且 11 月採樣偏低，形成<strong>低基期效應</strong>。</li>
+                <li><strong>真實動能反而在降溫：</strong>觀察無基期干擾的<strong>核心月增率（MoM）</strong>，其實已從連續三個月的 +0.3% 放緩至 <strong>+0.2%</strong>，底層物價並未失控。</li>
+              </ul>
+            </div>
+
+            <div class="card" style="flex:1; border-color: rgba(248, 113, 113, 0.35); background: linear-gradient(135deg, rgba(248, 113, 113, 0.07), rgba(19, 28, 49, 0.95));">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:17px; color:var(--accent-red);">盲點二：「符合預期」≠「利多」，高利率正在反噬 AI 融資</strong>
+                <span class="badge badge-red">延伸產業衝擊</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>為何沒超預期股市仍大跌？</strong>因為數據「不夠低到能讓 Fed 停止升息」，高利率（Higher for Longer）格局被迫延長。</li>
+                <li><strong>串聯台股與 AI 供應鏈：</strong>美元利率高檔直接推升新雲端（Neocloud，如 CoreWeave 無擔保債殖利率飆破 16%）的發債成本，迫使邊緣算力商砍單，導致隔日美股與台股同步承壓。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column;">
+            <div style="font-size:15px; font-weight:700; margin-bottom:4px;">基期錯覺驗證：核心 MoM vs. YoY</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">月增率（柱狀）已放緩，年增率（折線）卻因低基期墊高</div>
+            <div class="chart-wrap">
+              <canvas id="chartPage2"></canvas>
+            </div>
+            <div style="margin-top:10px; font-size:12px; color:var(--text-sub); background:rgba(15,23,42,0.7); padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+              <strong class="c-blue">核心判讀：</strong>投資與政策決策應看「月增動能（+0.2%）」，而非被去年斷層干擾的「年增率（2.9%）」。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: 預期落差與解釋 ==================== -->
+      <section class="slide" data-title="(3) 預期落差分析">
+        <div class="slide-header">
+          <div>
+            <span class="tag">SECTION 03 · VARIANCE ANALYSIS</span>
+            <h2 class="slide-title">預期落差分析：整體符合共識，核心月增出現微幅偏鴿驚喜</h2>
+            <p class="slide-subtitle">對比市場共識（Consensus）與 BLS 官方公布值（Actual），拆解正負拉鋸的驅動因子</p>
+          </div>
+          <div class="header-meta">
+            <div>核心指標對比矩陣</div>
+            <div>單位：%（百分比變動）</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 12px 16px; margin-bottom: 16px;">
+          <table class="macro-table">
+            <thead>
+              <tr>
+                <th style="width: 26%;">統計指標 (CPI Measures)</th>
+                <th class="num" style="width: 14%;">前期實績 (Prior)</th>
+                <th class="num" style="width: 16%;">市場共識 (Consensus)</th>
+                <th class="num" style="width: 14%;">官方公布 (Actual)</th>
+                <th style="width: 30%;">預期落差判讀 (Variance)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>整體 CPI 年增率 (Headline YoY)</strong></td>
+                <td class="num">3.7% <span style="font-size:11px; color:var(--text-muted);">(9月)</span></td>
+                <td class="num">3.7%</td>
+                <td class="num c-amber">3.7%</td>
+                <td><span class="badge badge-amber">符合預期</span> 連七月高於警戒線，通膨中樞難降</td>
+              </tr>
+              <tr>
+                <td><strong>整體 CPI 月增率 (Headline MoM)</strong></td>
+                <td class="num">+0.4% <span style="font-size:11px; color:var(--text-muted);">(10月)</span></td>
+                <td class="num">-0.1% ~ 0.0%</td>
+                <td class="num c-green">-0.1%</td>
+                <td><span class="badge badge-green">符合下緣</span> 汽油重挫 -8.6% 強行壓低總指數</td>
+              </tr>
+              <tr>
+                <td><strong>核心 CPI 年增率 (Core YoY)</strong></td>
+                <td class="num">2.6% <span style="font-size:11px; color:var(--text-muted);">(9月)</span></td>
+                <td class="num">2.9% ~ 3.0%</td>
+                <td class="num c-red">2.9%</td>
+                <td><span class="badge badge-blue">符合下緣</span> 未突破 3% 心理關卡，受低基期墊高</td>
+              </tr>
+              <tr>
+                <td><strong>核心 CPI 月增率 (Core MoM)</strong></td>
+                <td class="num">+0.3% <span style="font-size:11px; color:var(--text-muted);">(10月)</span></td>
+                <td class="num">+0.2% ~ +0.3%</td>
+                <td class="num c-blue">+0.2%</td>
+                <td><span class="badge badge-green">偏鴿驚喜</span> 打破連續三個月 +0.3% 的高黏性僵局</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="flex: 1; min-height: 0;">
+          <div class="card" style="border-top: 3px solid var(--accent-green);">
+            <div style="font-size:16px; font-weight:800; color:var(--accent-green); margin-bottom:10px;">
+              下拉力量｜為何核心 MoM 落在預期下緣（+0.2%）？
+            </div>
+            <ul class="clean-list">
+              <li><strong>核心商品意外轉負（-0.1%）：</strong>新車、二手車與服飾在年底促銷下價格走弱，抵消了部分服務業漲幅，成為核心月增放緩的關鍵。</li>
+              <li><strong>汽油單月暴跌（-8.6%）：</strong>國際油價自 10 月高點回落，加上冬季配方油切換，能源權重雖僅 7.6%，卻發揮極大槓桿效應，鎖定整體月減 -0.1%。</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-red);">
+            <div style="font-size:16px; font-weight:800; color:var(--accent-red); margin-bottom:10px;">
+              上推阻力｜為何市場仍不敢定價降息？
+            </div>
+            <ul class="clean-list">
+              <li><strong>住房成本再度加速（+0.4%）：</strong>佔比高達 35%+ 的住房（Shelter）月增由 10 月 +0.3% 反彈至 +0.4%，外宿價格更跳漲 +4.3%，顯示服務端黏性頑固。</li>
+              <li><strong>民生食品連兩月走高（+0.5%）：</strong>家庭食品單月上漲 +0.6%，直接推升民眾日常體感通膨與短期通膨預期，迫使 Fed 維持鷹派防禦。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: 預測方式與邏輯 ==================== -->
+      <section class="slide" data-title="(4) 預測方式與邏輯">
+        <div class="slide-header">
+          <div>
+            <span class="tag">SECTION 04 · FORECASTING METHODOLOGY</span>
+            <h2 class="slide-title">預測方法：由下而上「細項權重 × 高頻領先指標」加權法</h2>
+            <p class="slide-subtitle">結合 BLS 官方相對權重結構、外部高頻監測數據，並以 Cleveland Fed 即時模型交叉驗證</p>
+          </div>
+          <div class="header-meta">
+            <div>預測目標：2026 年 12 月 CPI</div>
+            <div>方法：Bottom-Up Weighted Model</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="step-box">
+            <div class="step-num">STEP 01 · 錨定權重</div>
+            <div class="step-title">拆解 BLS 官方基準權重</div>
+            <div class="step-desc">將總體 CPI 拆解為四大主軸（食品、能源、核心商品、核心服務），依最新相對重要性（Relative Importance）賦予加權係數，避免小題大作。</div>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 02 · 高頻領先指標</div>
+            <div class="step-title">追蹤 12 月即時外部數據</div>
+            <div class="step-desc">分別對接高頻價格源：能源看 <strong>EIA / AAA 汽油均價</strong>、食品看 <strong>FAO 糧價傳導時滯</strong>、核心商品看<strong>二手車與年末折扣</strong>、核心服務看<strong>房貸利率與租金滯後</strong>。</div>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 03 · 加權與校準</div>
+            <div class="step-title">推估區間與官方模型驗證</div>
+            <div class="step-desc">依公式 <strong>MoM<sub>總</sub> = &Sigma; (w<sub>i</sub> &times; MoM<sub>i</sub>)</strong> 算出整體與核心月增率，再對照 <strong>Cleveland Fed Nowcast</strong> 驗證合理性。</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; flex: 1; min-height: 0;">
+          <div class="card" style="padding: 12px 16px; display:flex; flex-direction:column; justify-content:center;">
+            <table class="macro-table" style="font-size: 13px;">
+              <thead>
+                <tr>
+                  <th>CPI 四大核心細項</th>
+                  <th class="num">官方權重</th>
+                  <th>12 月追蹤高頻指標</th>
+                  <th class="num">預估 12 月 MoM</th>
+                  <th class="num">邊際貢獻</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>核心服務 (Core Services)</strong></td>
+                  <td class="num c-blue">60.18%</td>
+                  <td>30 年房貸利率、租金滯後、薪資</td>
+                  <td class="num c-red">+0.25% ~ +0.35%</td>
+                  <td class="num">+0.15% ~ +0.21%</td>
+                </tr>
+                <tr>
+                  <td><strong>核心商品 (Core Commodities)</strong></td>
+                  <td class="num c-indigo">18.74%</td>
+                  <td>Manheim 二手車價、進口物價、促銷</td>
+                  <td class="num c-blue">-0.10% ~ +0.05%</td>
+                  <td class="num">-0.02% ~ +0.01%</td>
+                </tr>
+                <tr>
+                  <td><strong>食品 (Food)</strong></td>
+                  <td class="num c-amber">13.48%</td>
+                  <td>FAO 糧價指數（1–3 月時滯）、外食</td>
+                  <td class="num c-amber">+0.15% ~ +0.25%</td>
+                  <td class="num">+0.02% ~ +0.03%</td>
+                </tr>
+                <tr>
+                  <td><strong>能源 (Energy)</strong></td>
+                  <td class="num c-green">7.60%</td>
+                  <td>EIA / AAA 全美汽油週均價</td>
+                  <td class="num c-green">-1.00% ~ -1.50%</td>
+                  <td class="num">-0.08% ~ -0.11%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; align-items:center;">
+            <div style="font-size:14px; font-weight:700; margin-bottom:4px; align-self:flex-start;">2026 年美國 CPI 權重結構</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px; align-self:flex-start;">核心服務佔比逾六成，決定通膨底線</div>
+            <div class="chart-wrap">
+              <canvas id="chartPage4"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 5: 下期預測與依據 ==================== -->
+      <section class="slide" data-title="(5) 下期預測與依據">
+        <div class="slide-header">
+          <div>
+            <span class="tag">SECTION 05 · DECEMBER 2026 FORECAST</span>
+            <h2 class="slide-title">12 月 CPI 預測：整體月增轉正（+0.1%），年增回落至 3.5%</h2>
+            <p class="slide-subtitle">油價跌幅收斂帶動整體月增由負轉正；核心通膨受服務業黏性支撐，年增率續釘 2.9%</p>
+          </div>
+          <div class="header-meta">
+            <div>官方公布日：2027/01/13</div>
+            <div>校準來源：Cleveland Fed Nowcast</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; flex: 1; min-height: 0;">
+          <div class="card" style="display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div>
+                <div style="font-size:15px; font-weight:700;">2026 年美國 CPI 年增率走勢與 12 月預測 (YoY %)</div>
+                <div style="font-size:12px; color:var(--text-muted);">實線為 BLS 歷史公布值（10 月無 YoY 基期），虛線為 12 月模型預測路徑</div>
+              </div>
+              <span class="badge badge-blue">互動折線圖</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartPage5"></canvas>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="grid-2" style="gap:12px;">
+              <div class="card card-highlight" style="padding:14px;">
+                <div style="font-size:12px; color:var(--text-muted); font-weight:600;">12 月整體 CPI 預測</div>
+                <div style="font-size:28px; font-weight:900; color:var(--accent-blue); margin:4px 0;">3.5% <span style="font-size:14px; font-weight:700;">YoY</span></div>
+                <div style="font-size:12px; color:var(--text-sub);">MoM 預估 <strong class="c-amber">+0.1%</strong>（由負轉正）</div>
+              </div>
+              <div class="card" style="padding:14px; border-color:rgba(248,113,113,0.35);">
+                <div style="font-size:12px; color:var(--text-muted); font-weight:600;">12 月核心 CPI 預測</div>
+                <div style="font-size:28px; font-weight:900; color:var(--accent-red); margin:4px 0;">2.9% <span style="font-size:14px; font-weight:700;">YoY</span></div>
+                <div style="font-size:12px; color:var(--text-sub);">MoM 預估 <strong class="c-red">+0.2% ~ +0.3%</strong></div>
+              </div>
+            </div>
+
+            <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="font-size:15px; font-weight:800; color:var(--text-main); margin-bottom:8px;">三大關鍵數據依據</div>
+              <ul class="clean-list" style="gap:10px;">
+                <li><strong>油價跌勢明顯收斂：</strong>EIA / AAA 顯示全美汽油均價在 11 月由 $4.15 暴跌至 $3.50，但 12 月初僅微跌至 <strong>$3.46/加侖</strong>；能源拖累減弱，使整體月增由 -0.1% 轉正至 +0.1%。</li>
+                <li><strong>核心服務黏性猶存：</strong>住房與醫療運輸受工資及高利率滯後效應支撐，核心月增率維持 <strong>+0.2% ~ +0.3%</strong>，年增率穩釘 2.9%。</li>
+                <li><strong>官方模型高度吻合：</strong>截至 12/11，<strong>Cleveland Fed Nowcast</strong> 預估 12 月整體 CPI 月增 <strong>+0.09%</strong>（年增 <strong>3.47%</strong>）、核心月增 <strong>+0.24%</strong>（年增 <strong>2.93%</strong>），與本模型結論完全一致。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BOTTOM NAV BAR ==================== -->
+      <div class="nav-bar">
+        <div class="nav-left" id="navTitle">封面｜美國 2026 年 11 月 CPI 深度解析</div>
+        <div class="nav-dots" id="navDots"></div>
+        <div class="nav-controls">
+          <button class="nav-btn" id="btnPrev">← 上一頁</button>
+          <span class="page-counter" id="pageCounter">1 / 6</span>
+          <button class="nav-btn" id="btnNext">下一頁 →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ==================== 16:9 Responsive Auto-Scaling ====================
+    function scaleDeck() {
+      const deck = document.getElementById('deck');
+      const scaleX = window.innerWidth / 1280;
+      const scaleY = window.innerHeight / 720;
+      const scale = Math.min(scaleX, scaleY) * 0.97;
+      deck.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleDeck);
+    scaleDeck();
+
+    // ==================== Slide Navigation ====================
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navDotsContainer = document.getElementById('navDots');
+    const navTitle = document.getElementById('navTitle');
+    const pageCounter = document.getElementById('pageCounter');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    let currentIndex = 0;
+
+    slides.forEach((s, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.title = s.dataset.title || `Slide ${idx + 1}`;
+      dot.addEventListener('click', () => goToSlide(idx));
+      navDotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll('.dot'));
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentIndex].classList.remove('active');
+      dots[currentIndex].classList.remove('active');
+      currentIndex = index;
+      slides[currentIndex].classList.add('active');
+      dots[currentIndex].classList.add('active');
+
+      const title = slides[currentIndex].dataset.title || '';
+      navTitle.textContent = `${title}｜美國 2026 年 11 月 CPI 報告`;
+      pageCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === slides.length - 1;
+    }
+
+    btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    // ==================== Chart.js Global Defaults ====================
+    Chart.defaults.color = '#CBD5E1';
+    Chart.defaults.font.family = "'Inter', 'Noto Sans TC', sans-serif";
+
+    // Chart 1: Page 1 Horizontal Bar (Nov 2026 CPI Components MoM %)
+    new Chart(document.getElementById('chartPage1'), {
+      type: 'bar',
+      data: {
+        labels: ['食品 (Food)', '住房 (Shelter)', '核心 CPI', '核心商品', '整體 CPI', '能源指數', '汽油 (Gasoline)'],
+        datasets: [{
+          label: '11 月月增率 (MoM %)',
+          data: [0.5, 0.4, 0.2, -0.1, -0.1, -4.6, -8.6],
+          backgroundColor: (ctx) => ctx.raw >= 0 ? 'rgba(248, 113, 113, 0.85)' : 'rgba(52, 211, 153, 0.85)',
+          borderRadius: 6,
+          barThickness: 22
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0F172A',
+            borderColor: '#38BDF8',
+            borderWidth: 1,
+            callbacks: {
+              label: (ctx) => ` 月增率：${ctx.raw > 0 ? '+' : ''}${ctx.raw}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(148, 163, 184, 0.12)' },
+            ticks: { callback: (v) => v + '%' }
+          },
+          y: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // Chart 2: Page 2 Dual Axis (Core MoM vs Core YoY Base Effect Illusion)
+    new Chart(document.getElementById('chartPage2'), {
+      type: 'bar',
+      data: {
+        labels: ['26/08', '26/09', '26/10', '26/11'],
+        datasets: [
+          {
+            type: 'bar',
+            label: '核心 MoM (%)',
+            data: [0.3, 0.3, 0.3, 0.2],
+            backgroundColor: ['rgba(56,189,248,0.55)', 'rgba(56,189,248,0.55)', 'rgba(56,189,248,0.55)', 'rgba(52,211,153,0.85)'],
+            borderRadius: 6,
+            yAxisID: 'yMoM',
+            barThickness: 28
+          },
+          {
+            type: 'line',
+            label: '核心 YoY (%)',
+            data: [2.4, 2.6, null, 2.9],
+            borderColor: '#F87171',
+            backgroundColor: '#F87171',
+            borderWidth: 3,
+            pointRadius: 5,
+            spanGaps: true,
+            borderDash: [4, 4],
+            yAxisID: 'yYoY'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            backgroundColor: '#0F172A',
+            borderColor: '#38BDF8',
+            borderWidth: 1
+          }
+        },
+        scales: {
+          yMoM: {
+            type: 'linear',
+            position: 'left',
+            min: 0,
+            max: 0.5,
+            grid: { color: 'rgba(148, 163, 184, 0.12)' },
+            ticks: { callback: (v) => '+' + v.toFixed(1) + '%' },
+            title: { display: true, text: 'MoM (%)', font: { size: 11 } }
+          },
+          yYoY: {
+            type: 'linear',
+            position: 'right',
+            min: 2.0,
+            max: 3.2,
+            grid: { display: false },
+            ticks: { callback: (v) => v.toFixed(1) + '%' },
+            title: { display: true, text: 'YoY (%)', font: { size: 11 }, color: '#F87171' }
+          }
+        }
+      }
+    });
+
+    // Chart 4: Page 4 Doughnut (2026 BLS CPI Weights)
+    new Chart(document.getElementById('chartPage4'), {
+      type: 'doughnut',
+      data: {
+        labels: ['核心服務 60.18%', '核心商品 18.74%', '食品 13.48%', '能源 7.60%'],
+        datasets: [{
+          data: [60.18, 18.74, 13.48, 7.60],
+          backgroundColor: ['#38BDF8', '#818CF8', '#FBBF24', '#34D399'],
+          borderColor: '#131C31',
+          borderWidth: 3,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '58%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 11, padding: 10, font: { size: 11 } }
+          },
+          tooltip: {
+            backgroundColor: '#0F172A',
+            borderColor: '#38BDF8',
+            borderWidth: 1,
+            callbacks: {
+              label: (ctx) => ` 權重佔比：${ctx.raw}%`
+            }
+          }
+        }
+      }
+    });
+
+    // Chart 5: Page 5 Forecast Trend Line Chart (Headline & Core YoY + Dec Forecast)
+    new Chart(document.getElementById('chartPage5'), {
+      type: 'line',
+      data: {
+        labels: ['26/05', '26/06', '26/07', '26/08', '26/09', '26/10*', '26/11', '26/12 (預測)'],
+        datasets: [
+          {
+            label: '整體 CPI 年增率 (Headline YoY)',
+            data: [4.2, 3.5, 3.4, 3.4, 3.7, null, 3.7, 3.5],
+            borderColor: '#38BDF8',
+            backgroundColor: 'rgba(56, 189, 248, 0.12)',
+            borderWidth: 3,
+            pointRadius: [4, 4, 4, 4, 4, 0, 5, 7],
+            pointBackgroundColor: (ctx) => ctx.dataIndex === 7 ? '#FBBF24' : '#38BDF8',
+            spanGaps: true,
+            tension: 0.25,
+            segment: {
+              borderDash: (ctx) => ctx.p1DataIndex >= 7 ? [6, 5] : undefined
+            }
+          },
+          {
+            label: '核心 CPI 年增率 (Core YoY)',
+            data: [2.8, 2.6, 2.5, 2.4, 2.6, null, 2.9, 2.9],
+            borderColor: '#F87171',
+            backgroundColor: 'rgba(248, 113, 113, 0.10)',
+            borderWidth: 3,
+            pointRadius: [4, 4, 4, 4, 4, 0, 5, 7],
+            pointBackgroundColor: (ctx) => ctx.dataIndex === 7 ? '#FBBF24' : '#F87171',
+            spanGaps: true,
+            tension: 0.25,
+            segment: {
+              borderDash: (ctx) => ctx.p1DataIndex >= 7 ? [6, 5] : undefined
+            }
+          },
+          {
+            label: 'Fed 通膨目標 (2.0%)',
+            data: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+            borderColor: 'rgba(148, 163, 184, 0.5)',
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 14, font: { size: 12 } } },
+          tooltip: {
+            backgroundColor: '#0F172A',
+            borderColor: '#38BDF8',
+            borderWidth: 1,
+            callbacks: {
+              label: (ctx) => {
+                if (ctx.raw === null) return null;
+                return ` ${ctx.dataset.label}：${ctx.raw.toFixed(1)}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 1.8,
+            max: 4.5,
+            grid: { color: 'rgba(148, 163, 184, 0.12)' },
+            ticks: { callback: (v) => v.toFixed(1) + '%' }
+          },
+          x: {
+            grid: { color: 'rgba(148, 163, 184, 0.06)' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
