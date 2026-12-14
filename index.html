@@ -17,6 +17,8 @@
       --rule: #D2CFC3;
       --rule-strong: #161616;
       --accent: #A62626;
+      --gray-mid: #66645D;
+      --gray-light: #B0ADA3;
       --font-serif: 'Noto Serif TC', Georgia, serif;
       --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -66,6 +68,7 @@
       display: none;
       flex-direction: column;
       background-color: var(--bg);
+      overflow: hidden;
     }
 
     .slide.active {
@@ -84,7 +87,7 @@
 
     .headline {
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: 31px;
       font-weight: 900;
       line-height: 1.22;
       color: var(--ink);
@@ -100,7 +103,8 @@
       align-items: flex-end;
       padding-bottom: 12px;
       border-bottom: 2px solid var(--rule-strong);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
     }
 
     .top-meta {
@@ -118,9 +122,19 @@
       width: 100%;
       flex: 1;
       min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* ==================== COVER (Pure, High-Impact Editorial) ==================== */
+    .chart-wrap canvas {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ==================== COVER ==================== */
     .cover-layout {
       flex: 1;
       display: flex;
@@ -196,12 +210,13 @@
     .p1-prompt {
       font-size: 14px;
       color: var(--ink-sub);
-      padding-bottom: 11px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--rule);
       display: flex;
       gap: 14px;
       align-items: baseline;
+      flex-shrink: 0;
     }
 
     .p1-prompt-label {
@@ -229,7 +244,7 @@
     }
 
     .p1-point {
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--rule);
       flex: 1;
       display: flex;
@@ -271,13 +286,14 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow: hidden;
     }
 
     /* ==================== PAGE 2 ==================== */
     .p2-grid {
       display: grid;
-      grid-template-columns: 55% 45%;
-      gap: 30px;
+      grid-template-columns: 54% 46%;
+      gap: 28px;
       flex: 1;
       min-height: 0;
     }
@@ -286,7 +302,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-right: 26px;
+      padding-right: 24px;
       border-right: 1px solid var(--rule);
     }
 
@@ -295,7 +311,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -313,7 +329,7 @@
 
     .p2-subhead {
       font-family: var(--font-serif);
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.3;
@@ -328,8 +344,8 @@
     }
 
     .editorial-list li {
-      font-size: 15.5px;
-      line-height: 1.6;
+      font-size: 15px;
+      line-height: 1.58;
       color: var(--ink-sub);
       padding-left: 16px;
       position: relative;
@@ -351,23 +367,26 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow: hidden;
     }
 
     .p2-takeaway {
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 2px solid var(--rule-strong);
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--ink);
+      flex-shrink: 0;
     }
 
     .footnote {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       margin-top: 6px;
+      flex-shrink: 0;
     }
 
     /* ==================== PAGE 3 ==================== */
@@ -412,7 +431,7 @@
       display: grid;
       grid-template-columns: 46% 54%;
       gap: 30px;
-      margin-top: 22px;
+      margin-top: 20px;
       flex: 1;
       min-height: 0;
     }
@@ -489,7 +508,7 @@
     .p4-right {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
       min-height: 0;
     }
 
@@ -521,17 +540,31 @@
 
     .wb-seg:last-child { border-right: none; }
     .wb-cs { width: 60.18%; background: var(--ink); color: var(--bg); }
-    .wb-cc { width: 18.74%; background: #66645D; color: var(--bg); }
-    .wb-fd { width: 13.48%; background: #B0ADA3; color: var(--ink); }
+    .wb-cc { width: 18.74%; background: var(--gray-mid); color: var(--bg); }
+    .wb-fd { width: 13.48%; background: var(--gray-light); color: var(--ink); }
     .wb-en { width: 7.60%;  background: var(--accent); color: var(--bg); }
 
     .wb-legend {
       display: flex;
       justify-content: space-between;
-      margin-top: 9px;
+      align-items: center;
+      margin-top: 10px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-sub);
+    }
+
+    .wb-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .wb-swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .p4-table-wrap {
@@ -547,16 +580,17 @@
     }
 
     .p4-table-wrap table.ed-table td {
-      padding: 16px 10px;
+      padding: 15px 10px;
     }
 
     /* ==================== PAGE 5 ==================== */
     .p5-top {
       display: grid;
-      grid-template-columns: 34% 66%;
+      grid-template-columns: 33% 67%;
       gap: 28px;
-      height: 356px;
-      margin-bottom: 18px;
+      height: 348px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
     }
 
     .p5-hero-nums {
@@ -596,7 +630,7 @@
 
     .hero-val {
       font-family: var(--font-serif);
-      font-size: 62px;
+      font-size: 60px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.02em;
@@ -619,15 +653,17 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow: hidden;
     }
 
     .p5-bottom {
       display: grid;
       grid-template-columns: 1.15fr 1fr 0.95fr;
       gap: 24px;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 2px solid var(--rule-strong);
       flex: 1;
+      min-height: 0;
     }
 
     .p5-col {
@@ -649,12 +685,12 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .p5-col-body {
-      font-size: 14.5px;
-      line-height: 1.62;
+      font-size: 14px;
+      line-height: 1.6;
       color: var(--ink-sub);
     }
 
@@ -834,12 +870,15 @@
           </div>
 
           <div class="p1-right">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-shrink:0;">
               <span style="font-size:15.5px; font-weight:700;">2026 年 11 月主要細項月增率（MoM %）</span>
-              <span class="muted" style="font-size:12.5px;">紅：上漲推力 黑：下跌拉回</span>
+              <span style="font-size:12.5px; color:var(--ink-sub); display:inline-flex; gap:12px; align-items:center;">
+                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--accent);"></span>上漲推力</span>
+                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>下跌拉回</span>
+              </span>
             </div>
             <div class="chart-wrap">
-              <canvas id="chartPage1"></canvas>
+              <canvas id="chartPage1" width="660" height="475"></canvas>
             </div>
           </div>
         </div>
@@ -882,12 +921,12 @@
           </div>
 
           <div class="p2-right">
-            <div style="margin-bottom:10px;">
+            <div style="margin-bottom:8px; flex-shrink:0;">
               <div style="font-size:15.5px; font-weight:700;">基期錯覺驗證：核心 MoM（柱）vs. 核心 YoY（線）</div>
-              <div class="muted" style="font-size:13px;">月增率已轉緩，年增率卻因去年斷層被拉高</div>
+              <div class="muted" style="font-size:12.5px;">月增率已轉緩，年增率卻因去年斷層被拉高</div>
             </div>
             <div class="chart-wrap">
-              <canvas id="chartPage2"></canvas>
+              <canvas id="chartPage2" width="530" height="395"></canvas>
             </div>
             <div class="footnote">* 註：2025 年 10 月因美國政府關門缺值，故 2026 年 10 月無官方年增率。</div>
             <div class="p2-takeaway">
@@ -1020,10 +1059,10 @@
                 <div class="wb-seg wb-en">7.6%</div>
               </div>
               <div class="wb-legend">
-                <span>■ 核心服務 60.18%</span>
-                <span>■ 核心商品 18.74%</span>
-                <span>■ 食品 13.48%</span>
-                <span class="accent">■ 能源 7.60%</span>
+                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>核心服務 60.18%</span>
+                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-mid);"></span>核心商品 18.74%</span>
+                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-light);"></span>食品 13.48%</span>
+                <span class="wb-legend-item accent"><span class="wb-swatch" style="background:var(--accent);"></span>能源 7.60%</span>
               </div>
             </div>
 
@@ -1100,12 +1139,12 @@
           </div>
 
           <div class="p5-chart-col">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-shrink:0;">
               <span style="font-size:15px; font-weight:700;">2026 年美國 CPI 年增率走勢與 12 月預測路徑（YoY %）</span>
               <span class="muted" style="font-size:12.5px;">實線：歷史公布值 虛線：12 月預測</span>
             </div>
             <div class="chart-wrap">
-              <canvas id="chartPage5"></canvas>
+              <canvas id="chartPage5" width="775" height="310"></canvas>
             </div>
           </div>
         </div>
@@ -1152,7 +1191,6 @@
     var currentIndex = 0;
     var slides = [];
     var dotBtns = [];
-    var chartInstances = [];
 
     function scaleDeck() {
       var deck = document.getElementById('deck');
@@ -1160,7 +1198,7 @@
       if (!deck || !viewport) return;
       var w = viewport.clientWidth || window.innerWidth;
       var h = viewport.clientHeight || (window.innerHeight - 46);
-      var scale = Math.min(w / 1280, h / 720) * 0.995;
+      var scale = Math.min(w / 1280, h / 720) * 0.99;
       deck.style.transform = 'scale(' + scale + ')';
     }
 
@@ -1187,12 +1225,6 @@
       if (pageCounter) pageCounter.textContent = '0' + (currentIndex + 1) + ' / 0' + slides.length;
       if (btnPrev) btnPrev.disabled = (currentIndex === 0);
       if (btnNext) btnNext.disabled = (currentIndex === slides.length - 1);
-
-      setTimeout(function() {
-        for (var j = 0; j < chartInstances.length; j++) {
-          try { chartInstances[j].resize(); } catch (e) {}
-        }
-      }, 30);
     }
 
     function prevSlide() { goToSlide(currentIndex - 1); }
@@ -1243,8 +1275,32 @@
       var MUTED = '#8C8A82';
       var GRID = '#E2DFD5';
 
+      var barValueLabels = {
+        id: 'barValueLabels',
+        afterDatasetsDraw: function(chart) {
+          var ctx = chart.ctx;
+          var meta = chart.getDatasetMeta(0);
+          ctx.save();
+          ctx.font = "700 13px 'Inter', 'Noto Sans TC', sans-serif";
+          ctx.textBaseline = 'middle';
+          meta.data.forEach(function(bar, idx) {
+            var val = chart.data.datasets[0].data[idx];
+            var text = (val > 0 ? '+' : '') + val.toFixed(1) + '%';
+            ctx.fillStyle = val >= 0 ? ACCENT : INK;
+            if (val >= 0) {
+              ctx.textAlign = 'left';
+              ctx.fillText(text, bar.x + 8, bar.y);
+            } else {
+              ctx.textAlign = 'right';
+              ctx.fillText(text, bar.x - 8, bar.y);
+            }
+          });
+          ctx.restore();
+        }
+      };
+
       try {
-        var c1 = new Chart(document.getElementById('chartPage1'), {
+        new Chart(document.getElementById('chartPage1'), {
           type: 'bar',
           data: {
             labels: ['食品 (Food)', '住房 (Shelter)', '核心 CPI', '核心商品', '整體 CPI', '能源指數', '汽油 (Gasoline)'],
@@ -1253,13 +1309,18 @@
               data: [0.5, 0.4, 0.2, -0.1, -0.1, -4.6, -8.6],
               backgroundColor: function(ctx) { return ctx.raw >= 0 ? ACCENT : INK; },
               borderRadius: 0,
-              barThickness: 28
+              barThickness: 26
             }]
           },
           options: {
             indexAxis: 'y',
-            responsive: true,
+            responsive: false,
             maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
+            layout: {
+              padding: { top: 8, right: 24, bottom: 8, left: 4 }
+            },
             plugins: {
               legend: { display: false },
               tooltip: {
@@ -1274,22 +1335,30 @@
             },
             scales: {
               x: {
-                grid: { color: GRID },
+                min: -10.5,
+                max: 2.5,
+                grid: {
+                  color: function(ctx) { return ctx.tick.value === 0 ? INK : GRID; },
+                  lineWidth: function(ctx) { return ctx.tick.value === 0 ? 1.5 : 1; }
+                },
                 border: { color: INK },
-                ticks: { callback: function(v) { return v + '%'; } }
+                ticks: {
+                  stepSize: 2,
+                  callback: function(v) { return (v > 0 ? '+' : '') + v + '%'; }
+                }
               },
               y: {
                 grid: { display: false },
                 border: { color: INK }
               }
             }
-          }
+          },
+          plugins: [barValueLabels]
         });
-        chartInstances.push(c1);
       } catch (e) {}
 
       try {
-        var c2 = new Chart(document.getElementById('chartPage2'), {
+        new Chart(document.getElementById('chartPage2'), {
           type: 'bar',
           data: {
             labels: ['26/08', '26/09', '26/10*', '26/11'],
@@ -1319,11 +1388,16 @@
             ]
           },
           options: {
-            responsive: true,
+            responsive: false,
             maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
             interaction: { mode: 'index', intersect: false },
+            layout: {
+              padding: { top: 4, right: 8, bottom: 4, left: 4 }
+            },
             plugins: {
-              legend: { position: 'top', align: 'start', labels: { boxWidth: 14 } },
+              legend: { position: 'top', align: 'start', labels: { boxWidth: 14, padding: 14 } },
               tooltip: {
                 backgroundColor: INK,
                 titleColor: '#F6F4EF',
@@ -1340,8 +1414,11 @@
                 max: 0.5,
                 grid: { color: GRID },
                 border: { display: false },
-                ticks: { callback: function(v) { return '+' + v.toFixed(1) + '%'; } },
-                title: { display: true, text: 'MoM (%)', font: { size: 12 } }
+                ticks: {
+                  stepSize: 0.1,
+                  callback: function(v) { return '+' + v.toFixed(1) + '%'; }
+                },
+                title: { display: true, text: 'MoM (%)', font: { size: 12, weight: '700' } }
               },
               yYoY: {
                 type: 'linear',
@@ -1350,17 +1427,20 @@
                 max: 3.2,
                 grid: { display: false },
                 border: { display: false },
-                ticks: { color: ACCENT, callback: function(v) { return v.toFixed(1) + '%'; } },
-                title: { display: true, text: 'YoY (%)', font: { size: 12 }, color: ACCENT }
+                ticks: {
+                  stepSize: 0.2,
+                  color: ACCENT,
+                  callback: function(v) { return v.toFixed(1) + '%'; }
+                },
+                title: { display: true, text: 'YoY (%)', font: { size: 12, weight: '700' }, color: ACCENT }
               }
             }
           }
         });
-        chartInstances.push(c2);
       } catch (e) {}
 
       try {
-        var c5 = new Chart(document.getElementById('chartPage5'), {
+        new Chart(document.getElementById('chartPage5'), {
           type: 'line',
           data: {
             labels: ['26/05', '26/06', '26/07', '26/08', '26/09', '26/10*', '26/11', '26/12 (預測)'],
@@ -1408,11 +1488,16 @@
             ]
           },
           options: {
-            responsive: true,
+            responsive: false,
             maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
             interaction: { mode: 'index', intersect: false },
+            layout: {
+              padding: { top: 4, right: 20, bottom: 4, left: 4 }
+            },
             plugins: {
-              legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 12.5 } } },
+              legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 12.5 }, padding: 14 } },
               tooltip: {
                 backgroundColor: INK,
                 titleColor: '#F6F4EF',
@@ -1432,7 +1517,7 @@
                 max: 4.5,
                 grid: { color: GRID },
                 border: { display: false },
-                ticks: { callback: function(v) { return v.toFixed(1) + '%'; } }
+                ticks: { stepSize: 0.5, callback: function(v) { return v.toFixed(1) + '%'; } }
               },
               x: {
                 grid: { display: false },
@@ -1441,7 +1526,6 @@
             }
           }
         });
-        chartInstances.push(c5);
       } catch (e) {}
     }
 
