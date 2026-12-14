@@ -1140,4 +1140,233 @@
       slides[currentIndex].classList.add('active');
       dots[currentIndex].classList.add('active');
 
-      const title = slides[currentIndex].dataset.
+      const title = slides[currentIndex].dataset.title || '';
+      navTitle.textContent = `第 15 組｜${title}｜美國 2026 年 11 月 CPI 報告`;
+      pageCounter.textContent = `0${currentIndex + 1} / 0${slides.length}`;
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === slides.length - 1;
+    }
+
+    btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    // ==================== Chart.js Editorial Monochrome + Single Accent Defaults ====================
+    Chart.defaults.color = '#474642';
+    Chart.defaults.font.family = "'Inter', 'Noto Sans TC', sans-serif";
+    Chart.defaults.font.size = 12;
+
+    const INK = '#161616';
+    const ACCENT = '#A62626';
+    const MUTED = '#8C8A82';
+    const GRID = '#E2DFD5';
+
+    // Chart 1: Page 1 Horizontal Bar (Nov 2026 CPI Components MoM %)
+    new Chart(document.getElementById('chartPage1'), {
+      type: 'bar',
+      data: {
+        labels: ['食品 (Food)', '住房 (Shelter)', '核心 CPI', '核心商品', '整體 CPI', '能源指數', '汽油 (Gasoline)'],
+        datasets: [{
+          label: '11 月月增率 (MoM %)',
+          data: [0.5, 0.4, 0.2, -0.1, -0.1, -4.6, -8.6],
+          backgroundColor: (ctx) => ctx.raw >= 0 ? ACCENT : INK,
+          borderRadius: 0,
+          barThickness: 20
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: INK,
+            titleColor: '#F6F4EF',
+            bodyColor: '#F6F4EF',
+            cornerRadius: 0,
+            callbacks: {
+              label: (ctx) => ` 月增率：${ctx.raw > 0 ? '+' : ''}${ctx.raw}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: GRID },
+            border: { color: INK },
+            ticks: { callback: (v) => v + '%' }
+          },
+          y: {
+            grid: { display: false },
+            border: { color: INK }
+          }
+        }
+      }
+    });
+
+    // Chart 2: Page 2 Dual Axis (Core MoM vs Core YoY Base Effect Illusion)
+    new Chart(document.getElementById('chartPage2'), {
+      type: 'bar',
+      data: {
+        labels: ['26/08', '26/09', '26/10*', '26/11'],
+        datasets: [
+          {
+            type: 'bar',
+            label: '核心 MoM (%)',
+            data: [0.3, 0.3, 0.3, 0.2],
+            backgroundColor: ['#B8B5AA', '#B8B5AA', '#B8B5AA', INK],
+            borderRadius: 0,
+            yAxisID: 'yMoM',
+            barThickness: 30
+          },
+          {
+            type: 'line',
+            label: '核心 YoY (%)',
+            data: [2.4, 2.6, null, 2.9],
+            borderColor: ACCENT,
+            backgroundColor: ACCENT,
+            borderWidth: 2.5,
+            pointRadius: 5,
+            pointHoverRadius: 6,
+            spanGaps: true,
+            borderDash: [5, 4],
+            yAxisID: 'yYoY'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', align: 'start', labels: { boxWidth: 12, usePointStyle: false } },
+          tooltip: {
+            backgroundColor: INK,
+            titleColor: '#F6F4EF',
+            bodyColor: '#F6F4EF',
+            cornerRadius: 0
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            border: { color: INK }
+          },
+          yMoM: {
+            type: 'linear',
+            position: 'left',
+            min: 0,
+            max: 0.5,
+            grid: { color: GRID },
+            border: { display: false },
+            ticks: { callback: (v) => '+' + v.toFixed(1) + '%' },
+            title: { display: true, text: 'MoM (%)', font: { size: 11 } }
+          },
+          yYoY: {
+            type: 'linear',
+            position: 'right',
+            min: 2.0,
+            max: 3.2,
+            grid: { display: false },
+            border: { display: false },
+            ticks: { color: ACCENT, callback: (v) => v.toFixed(1) + '%' },
+            title: { display: true, text: 'YoY (%)', font: { size: 11 }, color: ACCENT }
+          }
+        }
+      }
+    });
+
+    // Chart 5: Page 5 Forecast Trend Line Chart (Headline & Core YoY + Dec Forecast)
+    new Chart(document.getElementById('chartPage5'), {
+      type: 'line',
+      data: {
+        labels: ['26/05', '26/06', '26/07', '26/08', '26/09', '26/10*', '26/11', '26/12 (預測)'],
+        datasets: [
+          {
+            label: '整體 CPI 年增率 (Headline YoY)',
+            data: [4.2, 3.5, 3.4, 3.4, 3.7, null, 3.7, 3.5],
+            borderColor: INK,
+            backgroundColor: INK,
+            borderWidth: 2.5,
+            pointRadius: [3.5, 3.5, 3.5, 3.5, 3.5, 0, 4.5, 6],
+            pointBackgroundColor: (ctx) => ctx.dataIndex === 7 ? '#F6F4EF' : INK,
+            pointBorderColor: INK,
+            pointBorderWidth: 2,
+            spanGaps: true,
+            tension: 0.15,
+            segment: {
+              borderDash: (ctx) => ctx.p1DataIndex >= 7 ? [6, 4] : undefined
+            }
+          },
+          {
+            label: '核心 CPI 年增率 (Core YoY)',
+            data: [2.8, 2.6, 2.5, 2.4, 2.6, null, 2.9, 2.9],
+            borderColor: ACCENT,
+            backgroundColor: ACCENT,
+            borderWidth: 2.5,
+            pointRadius: [3.5, 3.5, 3.5, 3.5, 3.5, 0, 4.5, 6],
+            pointBackgroundColor: (ctx) => ctx.dataIndex === 7 ? '#F6F4EF' : ACCENT,
+            pointBorderColor: ACCENT,
+            pointBorderWidth: 2,
+            spanGaps: true,
+            tension: 0.15,
+            segment: {
+              borderDash: (ctx) => ctx.p1DataIndex >= 7 ? [6, 4] : undefined
+            }
+          },
+          {
+            label: 'Fed 通膨目標 (2.0%)',
+            data: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+            borderColor: MUTED,
+            borderWidth: 1.2,
+            borderDash: [4, 4],
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 11.5 } } },
+          tooltip: {
+            backgroundColor: INK,
+            titleColor: '#F6F4EF',
+            bodyColor: '#F6F4EF',
+            cornerRadius: 0,
+            callbacks: {
+              label: (ctx) => {
+                if (ctx.raw === null) return null;
+                return ` ${ctx.dataset.label}：${ctx.raw.toFixed(1)}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 1.8,
+            max: 4.5,
+            grid: { color: GRID },
+            border: { display: false },
+            ticks: { callback: (v) => v.toFixed(1) + '%' }
+          },
+          x: {
+            grid: { display: false },
+            border: { color: INK }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
