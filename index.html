@@ -197,14 +197,14 @@
 
     .cover-foot {
       display: flex;
-      justify-content: flex-end;
+      justify-content: flex-start;
       align-items: baseline;
       padding-top: 14px;
       border-top: 1px solid var(--rule);
       font-size: 14px;
-      font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--ink-sub);
+      font-weight: 700;
     }
 
     /* ==================== PAGE 1 ==================== */
@@ -290,10 +290,10 @@
       overflow: hidden;
     }
 
-    /* ==================== PAGE 2 ==================== */
+    /* ==================== PAGE 2 (03/06) ==================== */
     .p2-grid {
       display: grid;
-      grid-template-columns: 52% 48%;
+      grid-template-columns: 51% 49%;
       gap: 28px;
       flex: 1;
       min-height: 0;
@@ -312,7 +312,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -321,24 +321,24 @@
 
     .p2-num {
       font-family: var(--font-serif);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--accent);
       letter-spacing: 0.08em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .p2-subhead {
       font-family: var(--font-serif);
-      font-size: 23px;
+      font-size: 23.5px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.32;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .p2-prose {
-      font-size: 16px;
+      font-size: 16.2px;
       line-height: 1.78;
       color: var(--ink-sub);
     }
@@ -387,7 +387,7 @@
       padding-top: 10px;
       border-top: 2px solid var(--rule-strong);
       font-family: var(--font-serif);
-      font-size: 16.5px;
+      font-size: 17.5px;
       font-weight: 700;
       line-height: 1.48;
       color: var(--ink);
@@ -395,13 +395,13 @@
     }
 
     .footnote {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       margin-top: 6px;
       flex-shrink: 0;
     }
 
-    /* ==================== PAGE 3 ==================== */
+    /* ==================== PAGE 3 (04/06) ==================== */
     .p3-top {
       display: grid;
       grid-template-columns: 58% 42%;
@@ -438,7 +438,7 @@
     }
 
     table.ed-table td {
-      padding: 16px 10px;
+      padding: 15px 10px;
       border-bottom: 1px solid var(--rule);
       color: var(--ink);
       vertical-align: middle;
@@ -459,7 +459,7 @@
       display: grid;
       grid-template-columns: 47% 53%;
       gap: 32px;
-      margin-top: 26px;
+      margin-top: 24px;
       flex: 1;
       min-height: 0;
     }
@@ -871,7 +871,7 @@
             <h1 class="cover-title">美國 2026 年 11 月 CPI 深度解析<br>與 12 月通膨走勢預測</h1>
             <div class="cover-team-block">
               <strong>第 15 組</strong>
-              <span>414577014 陳祖騏 ／ 414577667 黃奕翔</span>
+              <span>414577014 陳祖騏　／　414577667 黃奕翔</span>
             </div>
           </div>
 
@@ -987,7 +987,7 @@
               <div class="muted" style="font-size:12.5px;">對照近四個月核心 MoM 與 YoY 變化（來源：U.S. BLS）</div>
             </div>
             <div class="chart-wrap">
-              <canvas id="chartPage2" width="555" height="410"></canvas>
+              <canvas id="chartPage2" width="565" height="415"></canvas>
             </div>
             <div class="footnote">* 2025 年 10 月因美國政府關門缺值，BLS 未公布 2026 年 10 月年增率（來源：U.S. BLS）。</div>
             <div class="p2-takeaway">
@@ -1064,7 +1064,7 @@
               </span>
             </div>
             <div class="chart-wrap">
-              <canvas id="chartPage3" width="460" height="220"></canvas>
+              <canvas id="chartPage3" width="465" height="215"></canvas>
             </div>
           </div>
         </div>
@@ -1225,7 +1225,7 @@
           <div class="p5-chart-col">
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; flex-shrink:0;">
               <span style="font-size:15px; font-weight:700;">2026 年美國 CPI 年增率走勢與 12 月預測（YoY %）</span>
-              <span class="muted" style="font-size:12px;">實線：BLS 公布值 虛線：加權模型預測</span>
+              <span class="muted" style="font-size:12px;">實線：BLS 公布值　虛線：加權模型預測</span>
             </div>
             <div class="chart-wrap">
               <canvas id="chartPage5" width="775" height="248"></canvas>
