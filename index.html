@@ -19,6 +19,7 @@
       --accent: #A62626;
       --gray-mid: #66645D;
       --gray-light: #B0ADA3;
+      --gray-pale: #D8D5CA;
       --font-serif: 'Noto Serif TC', Georgia, serif;
       --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -109,10 +110,10 @@
 
     .top-meta {
       text-align: right;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.5;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       margin-left: 20px;
     }
@@ -383,7 +384,7 @@
     }
 
     .footnote {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-muted);
       margin-top: 6px;
       flex-shrink: 0;
@@ -395,13 +396,13 @@
       border-collapse: collapse;
       border-top: 2px solid var(--rule-strong);
       border-bottom: 2px solid var(--rule-strong);
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     table.ed-table th {
       text-align: left;
-      padding: 11px 10px;
-      font-size: 12.5px;
+      padding: 10px 10px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -410,7 +411,7 @@
     }
 
     table.ed-table td {
-      padding: 13px 10px;
+      padding: 12px 10px;
       border-bottom: 1px solid var(--rule);
       color: var(--ink);
       vertical-align: middle;
@@ -424,7 +425,7 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
       font-weight: 700;
-      padding-right: 18px;
+      padding-right: 16px;
     }
 
     .p3-bottom {
@@ -446,10 +447,10 @@
 
     .col-heading {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--rule);
     }
@@ -457,7 +458,7 @@
     /* ==================== PAGE 4 ==================== */
     .p4-grid {
       display: grid;
-      grid-template-columns: 38% 62%;
+      grid-template-columns: 36% 64%;
       gap: 30px;
       flex: 1;
       min-height: 0;
@@ -476,7 +477,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -485,7 +486,7 @@
 
     .step-index {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
       color: var(--accent);
       line-height: 1;
@@ -493,22 +494,22 @@
     }
 
     .step-heading {
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
     }
 
     .step-text {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--ink-sub);
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .p4-right {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
       min-height: 0;
     }
 
@@ -516,12 +517,12 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .weight-bar-track {
       width: 100%;
-      height: 40px;
+      height: 36px;
       display: flex;
       border-top: 1.5px solid var(--rule-strong);
       border-bottom: 1.5px solid var(--rule-strong);
@@ -532,7 +533,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       border-right: 1.5px solid var(--bg);
@@ -542,14 +543,15 @@
     .wb-cs { width: 60.18%; background: var(--ink); color: var(--bg); }
     .wb-cc { width: 18.74%; background: var(--gray-mid); color: var(--bg); }
     .wb-fd { width: 13.48%; background: var(--gray-light); color: var(--ink); }
-    .wb-en { width: 7.60%;  background: var(--accent); color: var(--bg); }
+    .wb-ec { width: 4.38%;  background: var(--accent); color: var(--bg); }
+    .wb-es { width: 3.22%;  background: var(--gray-pale); color: var(--ink); }
 
     .wb-legend {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 10px;
-      font-size: 13.5px;
+      margin-top: 8px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink-sub);
     }
@@ -557,12 +559,12 @@
     .wb-legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .wb-swatch {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -576,11 +578,11 @@
 
     .p4-table-wrap table.ed-table {
       flex: 1;
-      font-size: 14.5px;
+      font-size: 13.5px;
     }
 
     .p4-table-wrap table.ed-table td {
-      padding: 15px 10px;
+      padding: 11px 8px;
     }
 
     /* ==================== PAGE 5 ==================== */
@@ -588,8 +590,8 @@
       display: grid;
       grid-template-columns: 33% 67%;
       gap: 28px;
-      height: 348px;
-      margin-bottom: 16px;
+      height: 325px;
+      margin-bottom: 14px;
       flex-shrink: 0;
     }
 
@@ -606,7 +608,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 8px 0;
+      padding: 6px 0;
     }
 
     .hero-metric + .hero-metric {
@@ -614,12 +616,12 @@
     }
 
     .hero-label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .hero-val-row {
@@ -630,7 +632,7 @@
 
     .hero-val {
       font-family: var(--font-serif);
-      font-size: 60px;
+      font-size: 58px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.02em;
@@ -643,9 +645,9 @@
     }
 
     .hero-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink-sub);
-      margin-top: 8px;
+      margin-top: 7px;
       line-height: 1.45;
     }
 
@@ -658,8 +660,8 @@
 
     .p5-bottom {
       display: grid;
-      grid-template-columns: 1.15fr 1fr 0.95fr;
-      gap: 24px;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 22px;
       padding-top: 14px;
       border-top: 2px solid var(--rule-strong);
       flex: 1;
@@ -667,7 +669,7 @@
     }
 
     .p5-col {
-      padding-right: 20px;
+      padding-right: 18px;
       border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
@@ -680,17 +682,17 @@
     }
 
     .p5-col-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .p5-col-body {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.2px;
+      line-height: 1.56;
       color: var(--ink-sub);
     }
 
@@ -805,7 +807,7 @@
             <h1 class="cover-title">美國 2026 年 11 月 CPI 深度解析<br>與 12 月通膨走勢預測</h1>
             <div class="cover-team-block">
               <strong>第 15 組</strong>
-              <span>414577014 陳祖騏 ／ 414577667 黃奕翔</span>
+              <span>414577014 陳祖騏　／　414577667 黃奕翔</span>
             </div>
           </div>
 
@@ -824,8 +826,8 @@
             <h2 class="headline">AI 的看法：能源壓低表層物價，但核心黏性支撐鷹派升息</h2>
           </div>
           <div class="top-meta">
-            <div>2026 年 11 月數據</div>
-            <div>資料來源：U.S. BLS · FOMC</div>
+            <div>BLS 發布日：2026/12/10</div>
+            <div>來源：U.S. BLS · Monex / AP</div>
           </div>
         </div>
 
@@ -838,10 +840,10 @@
           <div class="p1-left">
             <div class="p1-point">
               <div class="p1-point-head">
-                <span class="p1-point-title">表層轉負、底層仍高</span>
+                <span class="p1-point-title">表層轉負、核心仍高</span>
                 <span class="p1-point-fig accent">2.9%</span>
               </div>
-              <div class="p1-point-desc">整體 MoM 由 +0.4% 轉為 -0.1%，但核心 YoY 攀升至 2.9%，距 2% 目標仍遠。</div>
+              <div class="p1-point-desc">整體 MoM 由 +0.4% 轉為 -0.1%（YoY 維持 3.7%），但核心 YoY 升至 2.9%，離 2% 目標仍遠。</div>
             </div>
 
             <div class="p1-point">
@@ -849,23 +851,23 @@
                 <span class="p1-point-title">能源獨力拉低總指數</span>
                 <span class="p1-point-fig">-8.6%</span>
               </div>
-              <div class="p1-point-desc">能源單月大跌 -4.6%，其中汽油重挫 -8.6%，是整體月增轉負的唯一主力。</div>
+              <div class="p1-point-desc">能源指數單月跌 -4.6%，其中汽油重挫 -8.6%、天然氣 -1.7%，抵消其餘項目漲幅。</div>
             </div>
 
             <div class="p1-point">
               <div class="p1-point-head">
-                <span class="p1-point-title">住房與食品剛性未減</span>
+                <span class="p1-point-title">住房與食品持續走高</span>
                 <span class="p1-point-fig accent">+0.4%</span>
               </div>
-              <div class="p1-point-desc">最大權重住房加速至 +0.4%（外宿 +4.3%）；食品連兩月維持 +0.5% 漲幅。</div>
+              <div class="p1-point-desc">住房月增由 +0.3% 加速至 +0.4%（外宿 +4.3%）；食品連兩月月增 +0.5%（家庭食品 +0.6%）。</div>
             </div>
 
             <div class="p1-point">
               <div class="p1-point-head">
-                <span class="p1-point-title">市場重估 1 月再升息</span>
-                <span class="p1-point-fig accent">78%</span>
+                <span class="p1-point-title">高利率衝擊美股重挫</span>
+                <span class="p1-point-fig accent">-3.03%</span>
               </div>
-              <div class="p1-point-desc">Fed 12/9 剛升息 1 碼，市場對 2027/1 再升息押注反升至 78%，那指當日跌 3.0%。</div>
+              <div class="p1-point-desc">Fed 12/9 升息 1 碼至 4.00%–4.25% 並指向 4.625% 終端利率，12/10 那指跌 3.03%、標普跌 2.9%。</div>
             </div>
           </div>
 
@@ -892,8 +894,8 @@
             <h2 class="headline">我們的看法：別被年增率嚇到，但生活與股市還是很有壓力</h2>
           </div>
           <div class="top-meta">
-            <div>獨立觀點 · 盲點檢驗</div>
-            <div>第 15 組討論整理</div>
+            <div>獨立觀點 · 基期檢驗</div>
+            <div>來源：BLS · Freddie Mac (12/10)</div>
           </div>
         </div>
 
@@ -903,9 +905,9 @@
               <div class="p2-num">VIEWPOINT 01</div>
               <h3 class="p2-subhead">年增率衝到 2.9%，其實是被去年低基期「墊高」</h3>
               <ul class="editorial-list">
-                <li><strong>AI 的盲點：</strong>看到核心 YoY 從 2.6% 跳到 2.9%，直接解讀為通膨惡化。</li>
-                <li><strong>查證結果：</strong>去年底因美國政府關門，少了 10 月數據且 11 月基期偏低。</li>
-                <li><strong>真實動能：</strong>不受去年影響的<strong>核心 MoM 已從連三月 +0.3% 降到 +0.2%</strong>，底層物價其實有在踩煞車。</li>
+                <li><strong>AI 的盲點：</strong>看到核心 YoY 從 9 月 2.6% 跳到 2.9%，直接解讀為通膨惡化。</li>
+                <li><strong>查證結果：</strong>去年底因美國政府關門，BLS 缺失 2025/10 數據且 11 月採樣受影響，拉高了今年年增率。</li>
+                <li><strong>真實動能：</strong>不受去年影響的<strong>核心 MoM 已從連三月 +0.3% 降到 +0.2%</strong>，底層物價有在踩煞車。</li>
               </ul>
             </div>
 
@@ -913,9 +915,9 @@
               <div class="p2-num">VIEWPOINT 02</div>
               <h3 class="p2-subhead">明明符合預期，為什麼股市還是照樣大跌？</h3>
               <ul class="editorial-list">
-                <li><strong>降得不夠快：</strong>數字沒爆雷，但卡在不上不下，沒辦法讓 Fed 停止升息。</li>
+                <li><strong>降得不夠快：</strong>數字沒爆雷，但卡在不上不下，沒辦法讓剛升息的 Fed 改變緊縮路徑。</li>
                 <li><strong>民生有感：</strong>油價雖大跌，但食物（+0.5%）跟房租（+0.4%）照漲，日常開銷壓力沒減。</li>
-                <li><strong>融資壓力：</strong>高利率撐越久，企業借錢擴建（如 AI 機房）成本越重，科技股首當其衝。</li>
+                <li><strong>利率壓力：</strong>10 年期美債殖利率站上 5.01%、30 年房貸利率達 7.23%，借錢成本高壓抑科技股評價。</li>
               </ul>
             </div>
           </div>
@@ -928,7 +930,7 @@
             <div class="chart-wrap">
               <canvas id="chartPage2" width="530" height="395"></canvas>
             </div>
-            <div class="footnote">* 註：2025 年 10 月因美國政府關門缺值，故 2026 年 10 月無官方年增率。</div>
+            <div class="footnote">* 註：2025/10 因美國政府關門缺值，BLS 未發布 2026/10 年增率（來源：BLS）。</div>
             <div class="p2-takeaway">
               「看通膨不能只看年增率，搭配月增率一起看，才不會被去年的低基期誤導。」
             </div>
@@ -941,11 +943,11 @@
         <div class="top-bar">
           <div>
             <div class="kicker">03 / Consensus Variance</div>
-            <h2 class="headline">預期落差分析：整體符合共識，核心月增低於預期 0.1%</h2>
+            <h2 class="headline">預期落差分析：整體符合共識，核心月增低於道瓊預期 0.1%</h2>
           </div>
           <div class="top-meta">
-            <div>市場共識採單一中位數</div>
-            <div>單位：%（百分比變動）</div>
+            <div>市場預期：Dow Jones · Reuters</div>
+            <div>實際值：U.S. BLS (2026/12/10)</div>
           </div>
         </div>
 
@@ -954,7 +956,7 @@
             <tr>
               <th style="width: 28%;">統計指標 (CPI Measures)</th>
               <th class="num" style="width: 14%;">前期實績 (Prior)</th>
-              <th class="num" style="width: 15%;">市場共識 (Median)</th>
+              <th class="num" style="width: 15%;">市場預期 (Forecast)</th>
               <th class="num" style="width: 13%;">官方公布 (Actual)</th>
               <th style="width: 30%;">落差與判讀 (Variance)</th>
             </tr>
@@ -965,48 +967,48 @@
               <td class="num">3.7% <span class="muted" style="font-size:12px; font-weight:400;">(9月)</span></td>
               <td class="num">3.7%</td>
               <td class="num">3.7%</td>
-              <td><strong>0.0% 符合</strong>｜連七月高於警戒線，通膨中樞難降</td>
+              <td><strong>0.0% 符合</strong>｜與 9 月持平，通膨中樞難降</td>
             </tr>
             <tr>
               <td><strong>整體 CPI 月增率 (Headline MoM)</strong></td>
               <td class="num">+0.4% <span class="muted" style="font-size:12px; font-weight:400;">(10月)</span></td>
               <td class="num">-0.1%</td>
               <td class="num">-0.1%</td>
-              <td><strong>0.0% 符合</strong>｜汽油大跌 -8.6% 強行壓低總指數</td>
+              <td><strong>0.0% 符合</strong>｜五個月來首度轉負，受汽油拖累</td>
             </tr>
             <tr>
               <td><strong>核心 CPI 年增率 (Core YoY)</strong></td>
               <td class="num">2.6% <span class="muted" style="font-size:12px; font-weight:400;">(9月)</span></td>
               <td class="num">2.9%</td>
               <td class="num">2.9%</td>
-              <td><strong>0.0% 符合</strong>｜未破 3% 關卡，受去年低基期墊高</td>
+              <td><strong>0.0% 符合</strong>｜創 5 月以來高點，受低基期墊高</td>
             </tr>
             <tr>
               <td><strong class="accent">核心 CPI 月增率 (Core MoM)</strong></td>
               <td class="num">+0.3% <span class="muted" style="font-size:12px; font-weight:400;">(10月)</span></td>
-              <td class="num">+0.3%</td>
+              <td class="num">+0.3% <span class="muted" style="font-size:11px; font-weight:400;">(DJ)</span></td>
               <td class="num accent">+0.2%</td>
-              <td><strong class="accent">-0.1% 偏鴿驚喜</strong>｜打破連三月 +0.3% 黏性僵局</td>
+              <td><strong class="accent">-0.1% 略低預期</strong>｜打破連三月 +0.3% 黏性僵局</td>
             </tr>
           </tbody>
         </table>
 
         <div class="p3-bottom">
           <div class="p3-col-left">
-            <h3 class="col-heading"><span class="accent">-0.1% 落差解釋</span>｜為何核心 MoM 低於預期？</h3>
+            <h3 class="col-heading"><span class="accent">-0.1% 落差解釋</span>｜為何核心 MoM 降至 +0.2%？</h3>
             <ul class="editorial-list">
-              <li><strong>核心商品意外轉負（-0.1%）：</strong>新車、二手車與服飾在年底促銷下價格走弱，直接抵消服務業漲幅。</li>
-              <li><strong>打破僵局的關鍵變數：</strong>相較前季核心商品微幅正成長，11 月轉負讓核心 MoM 順利回落至 +0.2%。</li>
-              <li><strong>政策含意：</strong>證明底層核心物價並未失控，避免了市場最擔心的二次急升。</li>
+              <li><strong>二手車與服飾降價：</strong>核心商品月減 <strong>-0.1%</strong>，主因二手車單月大跌 <strong>-1.6%</strong>、服飾跌 <strong>-0.1%</strong>，壓抑核心漲勢。</li>
+              <li><strong>市場預期原本分歧：</strong>公布前道瓊與 RBC 預期續留 +0.3%，路透與彭博預期 +0.2%，最終落在偏溫和一端。</li>
+              <li><strong>商品端提供緩衝：</strong>核心商品轉負抵消了核心服務（+0.3%）與新車（+0.2%）的漲幅。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="col-heading">結構拉鋸｜為何整體符合預期，市場仍維持鷹派？</h3>
             <ul class="editorial-list">
-              <li><strong>外生下跌屬短期波動：</strong>汽油暴跌（-8.6%）雖鎖定整體月減 -0.1%，但高波動能源項無法作為降息依據。</li>
-              <li><strong>住房加速（+0.4%）＋ 食品走高（+0.5%）：</strong>佔比逾 35% 的住房由 +0.3% 反彈至 +0.4%，家庭食品再漲 +0.6%。</li>
-              <li><strong>市場定價結果：</strong>內生服務黏性仍在，支撐市場押注 Fed 維持高利率更久。</li>
+              <li><strong>汽油暴跌屬外生波動：</strong>汽油季調月減 <strong>-8.6%</strong>（未季調 -11.3%），但高波動能源項無法作為停止升息依據。</li>
+              <li><strong>住房加速（+0.4%）＋ 食品走高（+0.5%）：</strong>業主等價租金 +0.3%、外宿跳漲 +4.3%，加上家庭食品漲 +0.6%。</li>
+              <li><strong>市場反應：</strong>服務業與民生項目黏性未解，Fed 維持鷹派立場，引發美股全面回檔。</li>
             </ul>
           </div>
         </div>
@@ -1017,11 +1019,11 @@
         <div class="top-bar">
           <div>
             <div class="kicker">04 / Forecasting Methodology</div>
-            <h2 class="headline">預測方式：由下而上「細項權重 × 高頻領先指標」加權法</h2>
+            <h2 class="headline">預測方式：課堂「五大細項權重 × 領先指標」加權推估法</h2>
           </div>
           <div class="top-meta">
             <div>預測對象：2026 年 12 月 CPI</div>
-            <div>方法：Bottom-Up Weighted Model</div>
+            <div>權重來源：BLS 11 月報告 Table 1</div>
           </div>
         </div>
 
@@ -1029,73 +1031,80 @@
           <div class="p4-steps">
             <div class="step-item">
               <div class="step-index">01</div>
-              <div class="step-heading">錨定官方基準權重</div>
-              <div class="step-text">依 BLS 最新相對重要性（Relative Importance），將 CPI 拆為核心服務、核心商品、食品與能源四大主軸。</div>
+              <div class="step-heading">拆解 BLS 五大官方權重</div>
+              <div class="step-text">依 BLS 最新發布之相對重要性（Relative Importance），將 CPI 拆分為核心服務、核心商品、食品、能源商品與能源服務五大類（合計 100%）。</div>
             </div>
 
             <div class="step-item">
               <div class="step-index">02</div>
-              <div class="step-heading">追蹤高頻外部領先指標</div>
-              <div class="step-text">各細項分別對接 12 月即時數據（油價、糧價、房貸與租金滯後），考量傳導時滯與季節性，推估各細項 MoM。</div>
+              <div class="step-heading">鎖定五大課堂外部領先指標</div>
+              <div class="step-text">依課堂推估架構，各細項分別對接 11–12 月公開領先數據（FAO、GasBuddy、2025 歷史費率、進口物價／Manheim、房貸與租金），考量傳導時滯與季節性。</div>
             </div>
 
             <div class="step-item">
               <div class="step-index">03</div>
-              <div class="step-heading">加權推導與基期替換校準</div>
-              <div class="step-text">先算加權月增 <strong>MoM<sub>總</sub> = &Sigma;(w<sub>i</sub> &times; MoM<sub>i</sub>)</strong>，再以今年 12 月 MoM <strong>替換去年 12 月基期</strong>換算 YoY，並以 Cleveland Fed Nowcast 驗證。</div>
+              <div class="step-heading">加權推導 MoM 並替換基期</div>
+              <div class="step-text">依 <strong>MoM<sub>總</sub> = &Sigma;(w<sub>i</sub> &times; MoM<sub>i</sub>)</strong> 算出 12 月月增率，再替換 <strong>2025/12 官方 MoM 基期</strong>（整體 +0.3%、核心 +0.2%）推算 12 月年增率。</div>
             </div>
           </div>
 
           <div class="p4-right">
             <div>
               <div class="weight-bar-title">
-                <span style="font-size:15.5px; font-weight:700;">2026 年美國 CPI 四大項目基準權重結構（合計 100%）</span>
-                <span class="muted" style="font-size:13px;">核心服務佔比逾六成，決定通膨底線</span>
+                <span style="font-size:15px; font-weight:700;">BLS 美國 CPI 五大項目權重結構（合計 100.00%）</span>
+                <span class="muted" style="font-size:12.5px;">核心服務佔比 60.18%，決定通膨底線</span>
               </div>
               <div class="weight-bar-track">
                 <div class="wb-seg wb-cs">60.18%</div>
                 <div class="wb-seg wb-cc">18.74%</div>
                 <div class="wb-seg wb-fd">13.48%</div>
-                <div class="wb-seg wb-en">7.6%</div>
+                <div class="wb-seg wb-ec">4.4%</div>
+                <div class="wb-seg wb-es">3.2%</div>
               </div>
               <div class="wb-legend">
                 <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>核心服務 60.18%</span>
                 <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-mid);"></span>核心商品 18.74%</span>
                 <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-light);"></span>食品 13.48%</span>
-                <span class="wb-legend-item accent"><span class="wb-swatch" style="background:var(--accent);"></span>能源 7.60%</span>
+                <span class="wb-legend-item accent"><span class="wb-swatch" style="background:var(--accent);"></span>能源商品 4.38%</span>
+                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-pale); border:1px solid var(--ink-muted);"></span>能源服務 3.22%</span>
               </div>
             </div>
 
             <div class="p4-table-wrap">
-              <div style="font-size:14.5px; font-weight:700; margin-bottom:10px; color:var(--ink-sub);">各細項對應之 12 月高頻領先指標與傳導邏輯</div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--ink-sub);">課堂五大細項對應之領先指標與資料來源</div>
               <table class="ed-table">
                 <thead>
                   <tr>
-                    <th style="width: 31%;">CPI 核心細項</th>
-                    <th class="num" style="width: 15%;">官方權重</th>
-                    <th style="width: 54%;">追蹤之領先指標與傳導邏輯</th>
+                    <th style="width: 30%;">BLS 五大細項</th>
+                    <th class="num" style="width: 14%;">官方權重</th>
+                    <th style="width: 56%;">課堂指定領先指標與公開資料來源</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>核心服務 (Core Services)</strong></td>
                     <td class="num">60.18%</td>
-                    <td>30 年房貸利率、市場租金滯後效應、薪資增速</td>
+                    <td>30 年房貸利率（Freddie Mac）、市場租金（Apartment List）</td>
                   </tr>
                   <tr>
                     <td><strong>核心商品 (Core Commodities)</strong></td>
                     <td class="num">18.74%</td>
-                    <td>Manheim 二手車批發價、非燃料進口物價、年末促銷</td>
+                    <td>美國進口物價指數（BLS）、Manheim 二手車批發價指數</td>
                   </tr>
                   <tr>
                     <td><strong>食品 (Food)</strong></td>
                     <td class="num">13.48%</td>
-                    <td>FAO 國際糧價指數（1–3 個月時滯）、外食成本</td>
+                    <td>FAO 國際糧食價格指數（1–3 個月時滯）＋ 外食黏性</td>
                   </tr>
                   <tr>
-                    <td><strong class="accent">能源 (Energy)</strong></td>
-                    <td class="num accent">7.60%</td>
-                    <td>EIA / AAA 全美加油站每週汽油均價（即時反映）</td>
+                    <td><strong class="accent">能源商品 (Energy Comm.)</strong></td>
+                    <td class="num accent">4.38%</td>
+                    <td>GasBuddy 全美加油站平均汽油價格（每週即時追蹤）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>能源服務 (Energy Services)</strong></td>
+                    <td class="num">3.22%</td>
+                    <td>2025 年 12 月 BLS 歷史季節費率（冬季供暖天然氣／電力）</td>
                   </tr>
                 </tbody>
               </table>
@@ -1109,11 +1118,11 @@
         <div class="top-bar">
           <div>
             <div class="kicker">05 / December 2026 Forecast</div>
-            <h2 class="headline">12 月 CPI 預測：整體月增轉正（+0.1%），年增回落至 3.5%</h2>
+            <h2 class="headline">12 月 CPI 預測：整體月增 +0.1%（年增 3.5%），核心年增 3.0%</h2>
           </div>
           <div class="top-meta">
             <div>官方公布日：2027 年 1 月 13 日</div>
-            <div>校準來源：Cleveland Fed Nowcast (12/11)</div>
+            <div>來源：BLS · FAO · GasBuddy · Manheim · Freddie Mac</div>
           </div>
         </div>
 
@@ -1125,49 +1134,54 @@
                 <span class="hero-val">3.5%</span>
                 <span class="hero-unit">YoY</span>
               </div>
-              <div class="hero-sub">預估 MoM <strong class="accent">+0.1%</strong>（較 11 月 -0.1% 由負轉正）</div>
+              <div class="hero-sub">加權 MoM <strong class="accent">+0.07%</strong>（四捨五入 +0.1%，由負轉正）</div>
             </div>
 
             <div class="hero-metric">
               <div class="hero-label">12 月核心 CPI 預測 (Core)</div>
               <div class="hero-val-row">
-                <span class="hero-val accent">2.9%</span>
+                <span class="hero-val accent">3.0%</span>
                 <span class="hero-unit">YoY</span>
               </div>
-              <div class="hero-sub">預估 MoM <strong>+0.23%</strong>（服務黏性撐住年增率）</div>
+              <div class="hero-sub">加權 MoM <strong>+0.25%</strong>（高於去年 +0.2% 基期）</div>
             </div>
           </div>
 
           <div class="p5-chart-col">
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-shrink:0;">
               <span style="font-size:15px; font-weight:700;">2026 年美國 CPI 年增率走勢與 12 月預測路徑（YoY %）</span>
-              <span class="muted" style="font-size:12.5px;">實線：歷史公布值 虛線：12 月預測</span>
+              <span class="muted" style="font-size:12px;">實線：BLS 歷史公布值　虛線：五大權重模型預測</span>
             </div>
             <div class="chart-wrap">
-              <canvas id="chartPage5" width="775" height="310"></canvas>
+              <canvas id="chartPage5" width="775" height="288"></canvas>
             </div>
           </div>
         </div>
 
         <div class="p5-bottom">
           <div class="p5-col">
-            <div class="p5-col-title">01 · 加權算式拆解（MoM）</div>
+            <div class="p5-col-title">01 · 五大領先指標查證與細項推估</div>
             <div class="p5-col-body">
-              油價跌勢由 11 月 $3.50 收斂至 12 月初 <strong>$3.46/加侖</strong>。代入權重：核心服務 <strong>+0.18%</strong> ＋ 食品 <strong>+0.03%</strong> ＋ 核心商品 <strong>0.00%</strong> － 能源 <strong>0.10%</strong> &approx; <strong class="accent">+0.11%</strong>（四捨五入 +0.1%）。
+              <strong>食品 (+0.2%)：</strong>FAO 11 月跌 1.3%（132.0 點）抵消外食黏性。<br>
+              <strong>能源商品 (-4.0%)：</strong>GasBuddy 12/14 汽油 $3.38（月跌 42.1¢）。<br>
+              <strong>能源服務 (+0.5%)：</strong>2025/12 歷史月增 +1.0%（天然氣 +4.4%）。<br>
+              <strong>核心商品 (+0.1%)：</strong>BLS 10 月非燃料進口 +0.8%、Manheim 年增 +0.8%。<br>
+              <strong>核心服務 (+0.3%)：</strong>Freddie Mac 房貸 7.23%、Apartment List 租金年增 +0.5%。
             </div>
           </div>
 
           <div class="p5-col">
-            <div class="p5-col-title">02 · 基期替換與官方校準</div>
+            <div class="p5-col-title">02 · 加權算式與基期替換推算</div>
             <div class="p5-col-body">
-              去年 12 月月增基期約 <strong>+0.3%</strong>，今年以 +0.1% 替換使整體 YoY 自然回落約 0.2%（<strong>3.7% &rarr; 3.5%</strong>）。對照 <strong>Cleveland Fed（12/11）</strong>預估整體 <strong>3.47%</strong>、核心 <strong>2.93%</strong>，高度吻合。
+              <strong>整體 MoM：</strong>+0.03%（食品）&minus; 0.18%（能源商品）+ 0.02%（能源服務）+ 0.02%（核心商品）+ 0.18%（核心服務）= <strong class="accent">+0.07%</strong>（約 +0.1%）。<br>
+              <strong>YoY 換算：</strong>替換 BLS 2025/12 基期（整體 +0.3%、核心 +0.2%），整體 YoY 降至 <strong>3.5%</strong>（3.47%），核心 YoY 升至 <strong class="accent">3.0%</strong>（2.95%）。
             </div>
           </div>
 
           <div class="p5-col">
-            <div class="p5-col-title">03 · 1/13 公布日政策門檻</div>
+            <div class="p5-col-title">03 · 1/13 公布日關鍵觀察</div>
             <div class="p5-col-body">
-              整體年增回落屬基期貢獻，關鍵仍在底層動能：若 12 月核心 MoM 能守在 <strong>+0.2% 以下</strong>，Fed 1 月會議才有空間暫停升息；反之則高機率再升息。
+              整體年增回落至 3.5% 主要受油價續跌與去年高基期帶動；但核心商品止跌加上房租黏性，使核心年增逼近 <strong>3.0%</strong> 心理關卡。若 12 月核心 MoM 超過 +0.2%，Fed 1 月升息壓力仍難解除。
             </div>
           </div>
         </div>
@@ -1303,13 +1317,13 @@
         new Chart(document.getElementById('chartPage1'), {
           type: 'bar',
           data: {
-            labels: ['食品 (Food)', '住房 (Shelter)', '核心 CPI', '核心商品', '整體 CPI', '能源指數', '汽油 (Gasoline)'],
+            labels: ['食品 (Food)', '住房 (Shelter)', '核心服務', '核心 CPI', '核心商品', '整體 CPI', '能源指數', '汽油 (Gasoline)'],
             datasets: [{
               label: '11 月月增率 (MoM %)',
-              data: [0.5, 0.4, 0.2, -0.1, -0.1, -4.6, -8.6],
+              data: [0.5, 0.4, 0.3, 0.2, -0.1, -0.1, -4.6, -8.6],
               backgroundColor: function(ctx) { return ctx.raw >= 0 ? ACCENT : INK; },
               borderRadius: 0,
-              barThickness: 26
+              barThickness: 24
             }]
           },
           options: {
@@ -1319,7 +1333,7 @@
             devicePixelRatio: 2,
             animation: false,
             layout: {
-              padding: { top: 8, right: 24, bottom: 8, left: 4 }
+              padding: { top: 6, right: 24, bottom: 6, left: 4 }
             },
             plugins: {
               legend: { display: false },
@@ -1465,7 +1479,7 @@
               },
               {
                 label: '核心 CPI 年增率 (Core YoY)',
-                data: [2.8, 2.6, 2.5, 2.4, 2.6, null, 2.9, 2.9],
+                data: [2.9, 2.6, 2.5, 2.4, 2.6, null, 2.9, 3.0],
                 borderColor: ACCENT,
                 backgroundColor: ACCENT,
                 borderWidth: 2.8,
@@ -1499,7 +1513,7 @@
               padding: { top: 4, right: 20, bottom: 4, left: 4 }
             },
             plugins: {
-              legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 12.5 }, padding: 14 } },
+              legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 12.5 }, padding: 12 } },
               tooltip: {
                 backgroundColor: INK,
                 titleColor: '#F6F4EF',
