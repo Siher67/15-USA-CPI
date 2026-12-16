@@ -1314,7 +1314,7 @@
     </div>
   </div>
 
-  <script>
+ <script>
     var currentIndex = 0;
     var slides = [];
     var dotBtns = [];
@@ -1429,7 +1429,6 @@
         };
       }
 
-      // Page 2 (03/06) direct value labels
       var page2LabelsPlugin = {
         id: 'page2Labels',
         afterDatasetsDraw: function(chart) {
@@ -1468,7 +1467,6 @@
         }
       };
 
-      // Page 3 (04/06) split charts direct value labels with outward horizontal offset so numbers never touch
       function makeSplitBarLabels(showPlus, highlightIdx) {
         return {
           id: 'splitBarLabels_' + (showPlus ? 'mom' : 'yoy'),
@@ -1541,10 +1539,7 @@
                   lineWidth: function(ctx) { return ctx.tick.value === 0 ? 1.5 : 1; }
                 },
                 border: { color: INK },
-                ticks: {
-                  stepSize: 2,
-                  callback: function(v) { return (v > 0 ? '+' : '') + v + '%'; }
-                }
+                ticks: { stepSize: 2, callback: function(v) { return (v > 0 ? '+' : '') + v + '%'; } }
               },
               y: { grid: { display: false }, border: { color: INK } }
             }
@@ -1601,12 +1596,7 @@
                 align: 'start',
                 labels: { boxWidth: 16, padding: 16, font: { size: 13.5, weight: '700' } }
               },
-              tooltip: {
-                backgroundColor: INK,
-                titleColor: BG,
-                bodyColor: BG,
-                cornerRadius: 0
-              }
+              tooltip: { backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0 }
             },
             scales: {
               x: {
@@ -1621,11 +1611,7 @@
                 max: 0.5,
                 grid: { color: GRID },
                 border: { display: false },
-                ticks: {
-                  stepSize: 0.1,
-                  font: { size: 12.5, weight: '600' },
-                  callback: function(v) { return '+' + v.toFixed(1) + '%'; }
-                },
+                ticks: { stepSize: 0.1, font: { size: 12.5, weight: '600' }, callback: function(v) { return '+' + v.toFixed(1) + '%'; } },
                 title: { display: true, text: '核心 MoM (%)', font: { size: 12.5, weight: '700' }, color: INK }
               },
               yYoY: {
@@ -1635,12 +1621,7 @@
                 max: 3.2,
                 grid: { display: false },
                 border: { display: false },
-                ticks: {
-                  stepSize: 0.2,
-                  font: { size: 12.5, weight: '700' },
-                  color: ACCENT,
-                  callback: function(v) { return v.toFixed(1) + '%'; }
-                },
+                ticks: { stepSize: 0.2, font: { size: 12.5, weight: '700' }, color: ACCENT, callback: function(v) { return v.toFixed(1) + '%'; } },
                 title: { display: true, text: '核心 YoY (%)', font: { size: 12.5, weight: '700' }, color: ACCENT }
               }
             }
@@ -1651,4 +1632,229 @@
 
       // Page 3 (04/06) Left Mini-Chart: YoY (%)
       try {
-        new Chart
+        new Chart(document.getElementById('chartPage3YoY'), {
+          type: 'bar',
+          data: {
+            labels: ['整體年增', '核心年增'],
+            datasets: [
+              { label: '道瓊預期', data: [3.7, 2.9], backgroundColor: '#C5C2B8', borderRadius: 0, barThickness: 22 },
+              { label: '官方公布', data: [3.7, 2.9], backgroundColor: INK, borderRadius: 0, barThickness: 22 }
+            ]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
+            layout: { padding: { top: 22, right: 12, bottom: 4, left: 4 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0,
+                callbacks: { label: function(ctx) { return ' ' + ctx.dataset.label + '：' + ctx.raw.toFixed(1) + '%'; } }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, border: { color: INK }, ticks: { font: { size: 12.5, weight: '700' }, color: INK } },
+              y: {
+                min: 0,
+                max: 4.5,
+                grid: { color: GRID },
+                border: { display: false },
+                ticks: { stepSize: 1, font: { size: 11 }, callback: function(v) { return v + '%'; } }
+              }
+            }
+          },
+          plugins: [makeSplitBarLabels(false, -1)]
+        });
+      } catch (e) {}
+
+      // Page 3 (04/06) Right Mini-Chart: MoM (%) Zoomed In
+      try {
+        new Chart(document.getElementById('chartPage3MoM'), {
+          type: 'bar',
+          data: {
+            labels: ['整體月增', '核心月增'],
+            datasets: [
+              { label: '道瓊預期', data: [-0.1, 0.3], backgroundColor: '#C5C2B8', borderRadius: 0, barThickness: 22 },
+              { label: '官方公布', data: [-0.1, 0.2], backgroundColor: [INK, ACCENT], borderRadius: 0, barThickness: 22 }
+            ]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
+            layout: { padding: { top: 22, right: 12, bottom: 18, left: 4 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0,
+                callbacks: { label: function(ctx) { return ' ' + ctx.dataset.label + '：' + (ctx.raw > 0 ? '+' : '') + ctx.raw.toFixed(1) + '%'; } }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 12.5, weight: '700' }, color: INK } },
+              y: {
+                min: -0.3,
+                max: 0.5,
+                grid: {
+                  color: function(ctx) { return ctx.tick.value === 0 ? INK : GRID; },
+                  lineWidth: function(ctx) { return ctx.tick.value === 0 ? 1.5 : 1; }
+                },
+                border: { display: false },
+                ticks: { stepSize: 0.2, font: { size: 11 }, callback: function(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; } }
+              }
+            }
+          },
+          plugins: [makeSplitBarLabels(true, 1)]
+        });
+      } catch (e) {}
+
+      // Page 5 Top Line Chart (YoY Forecast)
+      try {
+        new Chart(document.getElementById('chartPage5'), {
+          type: 'line',
+          data: {
+            labels: ['26/05', '26/06', '26/07', '26/08', '26/09', '26/10*', '26/11', '26/12 (預測)'],
+            datasets: [
+              {
+                label: '整體 CPI 年增率 (Headline YoY)',
+                data: [4.2, 3.5, 3.4, 3.4, 3.7, null, 3.7, 3.5],
+                borderColor: INK,
+                backgroundColor: INK,
+                borderWidth: 2.8,
+                pointRadius: [4, 4, 4, 4, 4, 0, 5, 6.5],
+                pointBackgroundColor: function(ctx) { return ctx.dataIndex === 7 ? BG : INK; },
+                pointBorderColor: INK,
+                pointBorderWidth: 2,
+                spanGaps: true,
+                tension: 0.15,
+                segment: { borderDash: function(ctx) { return ctx.p1DataIndex >= 7 ? [6, 4] : undefined; } }
+              },
+              {
+                label: '核心 CPI 年增率 (Core YoY)',
+                data: [2.9, 2.6, 2.5, 2.4, 2.6, null, 2.9, 3.0],
+                borderColor: ACCENT,
+                backgroundColor: ACCENT,
+                borderWidth: 2.8,
+                pointRadius: [4, 4, 4, 4, 4, 0, 5, 6.5],
+                pointBackgroundColor: function(ctx) { return ctx.dataIndex === 7 ? BG : ACCENT; },
+                pointBorderColor: ACCENT,
+                pointBorderWidth: 2,
+                spanGaps: true,
+                tension: 0.15,
+                segment: { borderDash: function(ctx) { return ctx.p1DataIndex >= 7 ? [6, 4] : undefined; } }
+              },
+              {
+                label: 'Fed 通膨目標 (2.0%)',
+                data: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+                borderColor: MUTED,
+                borderWidth: 1.5,
+                borderDash: [4, 4],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
+            interaction: { mode: 'index', intersect: false },
+            layout: { padding: { top: 4, right: 20, bottom: 4, left: 4 } },
+            plugins: {
+              legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 12 }, padding: 10 } },
+              tooltip: {
+                backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0,
+                callbacks: {
+                  label: function(ctx) {
+                    if (ctx.raw === null) return null;
+                    return ' ' + ctx.dataset.label + '：' + ctx.raw.toFixed(1) + '%';
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 1.8,
+                max: 4.5,
+                grid: { color: GRID },
+                border: { display: false },
+                ticks: { stepSize: 0.5, callback: function(v) { return v.toFixed(1) + '%'; } }
+              },
+              x: { grid: { display: false }, border: { color: INK } }
+            }
+          }
+        });
+      } catch (e) {}
+
+      // Page 5 Bottom Horizontal Contribution Chart
+      try {
+        new Chart(document.getElementById('chartPage5Contrib'), {
+          type: 'bar',
+          data: {
+            labels: [
+              '核心服務 (60.18% × +0.3%)',
+              '食品 (13.48% × +0.2%)',
+              '核心商品 (18.74% × +0.1%)',
+              '能源服務 (3.22% × +0.5%)',
+              '能源商品 (4.38% × -4.0%)'
+            ],
+            datasets: [{
+              label: '對整體月增率拉動 (百分點)',
+              data: [0.18, 0.03, 0.02, 0.02, -0.18],
+              backgroundColor: function(ctx) { return ctx.raw >= 0 ? ACCENT : INK; },
+              borderRadius: 0,
+              barThickness: 18
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: false,
+            maintainAspectRatio: false,
+            devicePixelRatio: 2,
+            animation: false,
+            layout: { padding: { top: 4, right: 48, bottom: 4, left: 4 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0,
+                callbacks: { label: function(ctx) { return ' 貢獻值：' + (ctx.raw > 0 ? '+' : '') + ctx.raw.toFixed(2) + '%'; } }
+              }
+            },
+            scales: {
+              x: {
+                min: -0.26,
+                max: 0.26,
+                grid: {
+                  color: function(ctx) { return ctx.tick.value === 0 ? INK : GRID; },
+                  lineWidth: function(ctx) { return ctx.tick.value === 0 ? 1.5 : 1; }
+                },
+                border: { color: INK },
+                ticks: { stepSize: 0.1, font: { size: 11 }, callback: function(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; } }
+              },
+              y: {
+                grid: { display: false },
+                border: { color: INK },
+                ticks: { font: { size: 12, weight: '600' } }
+              }
+            }
+          },
+          plugins: [makeBarLabelPlugin(2, 6)]
+        });
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initNavigation();
+        initCharts();
+      });
+    } else {
+      initNavigation();
+      initCharts();
+    }
+  </script>
+</body>
+</html>
