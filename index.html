@@ -525,87 +525,24 @@
     }
 
     /* ==================== PAGE 4 (05/06) ==================== */
-    .p4-grid {
-      display: grid;
-      grid-template-columns: 38% 62%;
-      gap: 30px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .p4-steps {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding-right: 26px;
-      border-right: 1px solid var(--rule);
-    }
-
-    .step-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .step-item:first-child { padding-top: 0; }
-    .step-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .step-index {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .step-heading {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .step-text {
-      font-size: 14px;
-      color: var(--ink-sub);
-      line-height: 1.58;
-    }
-
-    .formula-line {
-      margin-top: 6px;
-      padding: 5px 10px;
-      border-left: 2px solid var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .p4-right {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-height: 0;
+    .p4-weight-full {
+      margin-bottom: 18px;
+      flex-shrink: 0;
     }
 
     .weight-bar-title {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 4px;
+      margin-bottom: 7px;
     }
 
     .weight-bar-track {
       width: 100%;
-      height: 38px;
+      height: 40px;
       display: flex;
       border-top: 1.5px solid var(--rule-strong);
       border-bottom: 1.5px solid var(--rule-strong);
-      margin-top: 22px;
-      position: relative;
     }
 
     .wb-seg {
@@ -613,38 +550,27 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      border-right: 1.5px solid var(--bg);
-      position: relative;
+      white-space: nowrap;
+      border-right: 1px solid var(--bg);
+      overflow: hidden;
     }
 
     .wb-seg:last-child { border-right: none; }
     .wb-cs { width: 60.18%; background: var(--ink); color: var(--bg); }
     .wb-cc { width: 18.74%; background: var(--gray-mid); color: var(--bg); }
     .wb-fd { width: 13.48%; background: var(--gray-light); color: var(--ink); }
-    .wb-ec { width: 4.38%;  background: var(--accent); color: var(--bg); }
-    .wb-es { width: 3.22%;  background: var(--gray-pale); color: var(--ink); }
-
-    .wb-callout {
-      position: absolute;
-      bottom: 42px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      line-height: 1;
-    }
-
-    .wb-callout-ec { right: 6px; color: var(--accent); }
-    .wb-callout-es { right: 0; color: var(--ink-sub); }
+    .wb-ec { width: 4.38%;  background: var(--accent); color: var(--bg); font-size: 11.5px; letter-spacing: -0.03em; }
+    .wb-es { width: 3.22%;  background: var(--gray-pale); color: var(--ink); font-size: 10.5px; letter-spacing: -0.05em; }
 
     .wb-legend {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-sub);
     }
@@ -662,6 +588,71 @@
       flex-shrink: 0;
     }
 
+    .p4-grid {
+      display: grid;
+      grid-template-columns: 39% 61%;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .p4-steps {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 24px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .step-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .step-item:first-child { padding-top: 0; }
+    .step-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .step-index {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .step-heading {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .step-text {
+      font-size: 13.8px;
+      color: var(--ink-sub);
+      line-height: 1.55;
+    }
+
+    .formula-line {
+      margin-top: 6px;
+      padding: 5px 10px;
+      border-left: 2px solid var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .p4-right {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
     .p4-table-wrap {
       flex: 1;
       display: flex;
@@ -671,16 +662,16 @@
 
     .p4-table-wrap table.ed-table {
       flex: 1;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .p4-table-wrap table.ed-table th {
-      padding: 9px 8px;
-      font-size: 11.5px;
+      padding: 10px 8px;
+      font-size: 12px;
     }
 
     .p4-table-wrap table.ed-table td {
-      padding: 11px 8px;
+      padding: 13px 8px;
     }
 
     /* ==================== PAGE 5 (06/06) ==================== */
@@ -1154,58 +1145,58 @@
           </div>
         </div>
 
+        <div class="p4-weight-full">
+          <div class="weight-bar-title">
+            <span style="font-size:15px; font-weight:700;">BLS 美國 CPI 五大項目權重比例（依真實比例繪製，合計 100.00%）</span>
+            <span class="muted" style="font-size:12.5px;">核心商品＋核心服務＝核心 CPI（78.92%）</span>
+          </div>
+          <div class="weight-bar-track">
+            <div class="wb-seg wb-cs">60.18%</div>
+            <div class="wb-seg wb-cc">18.74%</div>
+            <div class="wb-seg wb-fd">13.48%</div>
+            <div class="wb-seg wb-ec">4.38%</div>
+            <div class="wb-seg wb-es">3.22%</div>
+          </div>
+          <div class="wb-legend">
+            <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>核心服務 60.18%</span>
+            <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-mid);"></span>核心商品 18.74%</span>
+            <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-light);"></span>食品 13.48%</span>
+            <span class="wb-legend-item accent"><span class="wb-swatch" style="background:var(--accent);"></span>能源商品 4.38%</span>
+            <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-pale); border:1px solid var(--ink-muted);"></span>能源服務 3.22%</span>
+          </div>
+        </div>
+
         <div class="p4-grid">
           <div class="p4-steps">
             <div class="step-item">
               <div class="step-index">01</div>
               <div class="step-heading">先把 CPI 拆成五大類並查官方權重</div>
-              <div class="step-text">CPI 是美國家庭所有消費的加權平均。我們依照 BLS 最新相對重要性拆成五大項，其中核心服務佔比超過六成（60.18%），對整體物價影響最大。</div>
+              <div class="step-text">CPI 是美國家庭消費的加權平均。我們依 BLS 最新相對重要性拆成五大項，其中核心服務佔比超過六成（60.18%），對整體物價影響最大。</div>
             </div>
 
             <div class="step-item">
               <div class="step-index">02</div>
               <div class="step-heading">用較即時的外部指標推估各類漲跌</div>
-              <div class="step-text">官方 CPI 要等隔月中才公布，但油價、糧價、二手車、房貸與租金都有更早發布的公開數據。對照這五個領先指標，考量傳導時間差與冬季效應，推估 12 月各類月增率。</div>
+              <div class="step-text">官方 CPI 隔月中才公布，但油價、糧價、二手車、房貸與租金都有更早發布的公開數據。對照五項領先指標，考量傳導時間差與冬季效應，推估 12 月月增率。</div>
             </div>
 
             <div class="step-item">
               <div class="step-index">03</div>
               <div class="step-heading">加權算出月增，再對照去年換算年增</div>
-              <div class="step-text">先加權算出 12 月整體與核心月增率，再用今年 12 月月增替換掉去年 12 月（2025/12）的舊基期：</div>
+              <div class="step-text">加權算出 12 月整體與核心月增率，再用今年 12 月月增替換去年 12 月（2025/12）基期：</div>
               <div class="formula-line">12月年增 &approx; 11月年增 + 12月預估月增 &minus; 去年12月月增</div>
             </div>
           </div>
 
           <div class="p4-right">
-            <div>
-              <div class="weight-bar-title">
-                <span style="font-size:15px; font-weight:700;">BLS 美國 CPI 五大項目權重比例（合計 100.00%）</span>
-                <span class="muted" style="font-size:12.5px;">核心商品＋核心服務＝核心 CPI（78.92%）</span>
-              </div>
-              <div class="weight-bar-track">
-                <div class="wb-seg wb-cs">60.18%</div>
-                <div class="wb-seg wb-cc">18.74%</div>
-                <div class="wb-seg wb-fd">13.48%</div>
-                <div class="wb-seg wb-ec"><span class="wb-callout wb-callout-ec">4.38%</span></div>
-                <div class="wb-seg wb-es"><span class="wb-callout wb-callout-es">3.22%</span></div>
-              </div>
-              <div class="wb-legend">
-                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>核心服務 60.18%</span>
-                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-mid);"></span>核心商品 18.74%</span>
-                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-light);"></span>食品 13.48%</span>
-                <span class="wb-legend-item accent"><span class="wb-swatch" style="background:var(--accent);"></span>能源商品 4.38%</span>
-                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-pale); border:1px solid var(--ink-muted);"></span>能源服務 3.22%</span>
-              </div>
-            </div>
-
             <div class="p4-table-wrap">
-              <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--ink-sub);">五大項目對應之公開領先指標與發布來源</div>
+              <div style="font-size:14.5px; font-weight:700; margin-bottom:8px; color:var(--ink-sub);">五大項目對應之公開領先指標與發布來源</div>
               <table class="ed-table">
                 <thead>
                   <tr>
-                    <th style="width: 30%;">BLS 五大項目</th>
+                    <th style="width: 31%;">BLS 五大項目</th>
                     <th class="num" style="width: 14%;">官方權重</th>
-                    <th style="width: 56%;">對應的公開領先指標與來源</th>
+                    <th style="width: 55%;">對應的公開領先指標與來源</th>
                   </tr>
                 </thead>
                 <tbody>
