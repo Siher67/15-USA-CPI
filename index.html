@@ -207,7 +207,7 @@
       font-weight: 700;
     }
 
-    /* ==================== PAGE 1 ==================== */
+    /* ==================== PAGE 1 (02/06) ==================== */
     .p1-prompt {
       font-size: 14px;
       color: var(--ink-sub);
@@ -524,7 +524,7 @@
       border-bottom: 1px solid var(--rule);
     }
 
-    /* ==================== PAGE 4 ==================== */
+    /* ==================== PAGE 4 (05/06) ==================== */
     .p4-grid {
       display: grid;
       grid-template-columns: 38% 62%;
@@ -587,7 +587,7 @@
     .p4-right {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       min-height: 0;
     }
 
@@ -595,15 +595,17 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .weight-bar-track {
       width: 100%;
-      height: 36px;
+      height: 38px;
       display: flex;
       border-top: 1.5px solid var(--rule-strong);
       border-bottom: 1.5px solid var(--rule-strong);
+      margin-top: 22px;
+      position: relative;
     }
 
     .wb-seg {
@@ -611,10 +613,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       border-right: 1.5px solid var(--bg);
+      position: relative;
     }
 
     .wb-seg:last-child { border-right: none; }
@@ -623,6 +626,18 @@
     .wb-fd { width: 13.48%; background: var(--gray-light); color: var(--ink); }
     .wb-ec { width: 4.38%;  background: var(--accent); color: var(--bg); }
     .wb-es { width: 3.22%;  background: var(--gray-pale); color: var(--ink); }
+
+    .wb-callout {
+      position: absolute;
+      bottom: 42px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .wb-callout-ec { right: 6px; color: var(--accent); }
+    .wb-callout-es { right: 0; color: var(--ink-sub); }
 
     .wb-legend {
       display: flex;
@@ -668,7 +683,7 @@
       padding: 11px 8px;
     }
 
-    /* ==================== PAGE 5 ==================== */
+    /* ==================== PAGE 5 (06/06) ==================== */
     .p5-top {
       display: grid;
       grid-template-columns: 33% 67%;
@@ -886,7 +901,7 @@
   <div id="viewport">
     <div id="deck">
 
-      <!-- ==================== COVER ==================== -->
+      <!-- ==================== COVER (01/06) ==================== -->
       <section class="slide active" data-title="封面">
         <div class="cover-layout">
           <div class="cover-masthead">
@@ -898,7 +913,7 @@
             <h1 class="cover-title">美國 2026 年 11 月 CPI 深度解析<br>與 12 月通膨走勢預測</h1>
             <div class="cover-team-block">
               <strong>第 15 組</strong>
-              <span>414577014 陳祖騏 ／ 414577667 黃奕翔</span>
+              <span>414577014 陳祖騏　／　414577667 黃奕翔</span>
             </div>
           </div>
 
@@ -908,7 +923,7 @@
         </div>
       </section>
 
-      <!-- ==================== PAGE 1: (1) AI 的看法 ==================== -->
+      <!-- ==================== PAGE 1 (02/06): (1) AI 的看法 ==================== -->
       <section class="slide" data-title="(1) AI 的看法">
         <div class="top-bar">
           <div>
@@ -976,7 +991,7 @@
         </div>
       </section>
 
-      <!-- ==================== PAGE 2: (2) 自己的看法 ==================== -->
+      <!-- ==================== PAGE 2 (03/06): (2) 自己的看法 ==================== -->
       <section class="slide" data-title="(2) 自己的看法">
         <div class="top-bar">
           <div>
@@ -1024,7 +1039,7 @@
         </div>
       </section>
 
-      <!-- ==================== PAGE 3: (3) 預期落差與解釋 ==================== -->
+      <!-- ==================== PAGE 3 (04/06): (3) 預期落差與解釋 ==================== -->
       <section class="slide" data-title="(3) 預期落差分析">
         <div class="top-bar">
           <div>
@@ -1126,7 +1141,7 @@
         </div>
       </section>
 
-      <!-- ==================== PAGE 4: (4) 預測方式與邏輯 ==================== -->
+      <!-- ==================== PAGE 4 (05/06): (4) 預測方式與邏輯 ==================== -->
       <section class="slide" data-title="(4) 預測方式與邏輯">
         <div class="top-bar">
           <div>
@@ -1171,8 +1186,8 @@
                 <div class="wb-seg wb-cs">60.18%</div>
                 <div class="wb-seg wb-cc">18.74%</div>
                 <div class="wb-seg wb-fd">13.48%</div>
-                <div class="wb-seg wb-ec">4.4%</div>
-                <div class="wb-seg wb-es">3.2%</div>
+                <div class="wb-seg wb-ec"><span class="wb-callout wb-callout-ec">4.38%</span></div>
+                <div class="wb-seg wb-es"><span class="wb-callout wb-callout-es">3.22%</span></div>
               </div>
               <div class="wb-legend">
                 <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>核心服務 60.18%</span>
@@ -1226,7 +1241,7 @@
         </div>
       </section>
 
-      <!-- ==================== PAGE 5: (5) 下期預測與依據 ==================== -->
+      <!-- ==================== PAGE 5 (06/06): (5) 下期預測與依據 ==================== -->
       <section class="slide" data-title="(5) 下期預測與依據">
         <div class="top-bar">
           <div>
@@ -1263,7 +1278,7 @@
           <div class="p5-chart-col">
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; flex-shrink:0;">
               <span style="font-size:15px; font-weight:700;">2026 年美國 CPI 年增率走勢與 12 月預測（YoY %）</span>
-              <span class="muted" style="font-size:12px;">實線：BLS 公布值 虛線：加權模型預測</span>
+              <span class="muted" style="font-size:12px;">實線：BLS 公布值　虛線：加權模型預測</span>
             </div>
             <div class="chart-wrap">
               <canvas id="chartPage5" width="775" height="248"></canvas>
@@ -1314,7 +1329,7 @@
     </div>
   </div>
 
- <script>
+  <script>
     var currentIndex = 0;
     var slides = [];
     var dotBtns = [];
@@ -1497,6 +1512,29 @@
         };
       }
 
+      var page5LineLabels = {
+        id: 'page5LineLabels',
+        afterDatasetsDraw: function(chart) {
+          var ctx = chart.ctx;
+          ctx.save();
+          ctx.font = "700 12px 'Inter', 'Noto Sans TC', sans-serif";
+          ctx.textAlign = 'center';
+          [0, 1].forEach(function(dsIdx) {
+            var meta = chart.getDatasetMeta(dsIdx);
+            var ds = chart.data.datasets[dsIdx];
+            [6, 7].forEach(function(idx) {
+              var pt = meta.data[idx];
+              var val = ds.data[idx];
+              if (!pt || val === null) return;
+              ctx.fillStyle = dsIdx === 0 ? INK : ACCENT;
+              var yOffset = dsIdx === 0 ? -12 : 16;
+              ctx.fillText(val.toFixed(1) + '%', pt.x, pt.y + yOffset);
+            });
+          });
+          ctx.restore();
+        }
+      };
+
       // Page 1 Horizontal Bar Chart
       try {
         new Chart(document.getElementById('chartPage1'), {
@@ -1521,13 +1559,8 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: INK,
-                titleColor: BG,
-                bodyColor: BG,
-                cornerRadius: 0,
-                callbacks: {
-                  label: function(ctx) { return ' 月增率：' + (ctx.raw > 0 ? '+' : '') + ctx.raw + '%'; }
-                }
+                backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0,
+                callbacks: { label: function(ctx) { return ' 月增率：' + (ctx.raw > 0 ? '+' : '') + ctx.raw + '%'; } }
               }
             },
             scales: {
@@ -1711,7 +1744,7 @@
         });
       } catch (e) {}
 
-      // Page 5 Top Line Chart (YoY Forecast)
+      // Page 5 (06/06) Top Line Chart (YoY Forecast)
       try {
         new Chart(document.getElementById('chartPage5'), {
           type: 'line',
@@ -1762,7 +1795,7 @@
             devicePixelRatio: 2,
             animation: false,
             interaction: { mode: 'index', intersect: false },
-            layout: { padding: { top: 4, right: 20, bottom: 4, left: 4 } },
+            layout: { padding: { top: 8, right: 26, bottom: 4, left: 4 } },
             plugins: {
               legend: { position: 'top', align: 'start', labels: { boxWidth: 14, font: { size: 12 }, padding: 10 } },
               tooltip: {
@@ -1785,11 +1818,12 @@
               },
               x: { grid: { display: false }, border: { color: INK } }
             }
-          }
+          },
+          plugins: [page5LineLabels]
         });
       } catch (e) {}
 
-      // Page 5 Bottom Horizontal Contribution Chart
+      // Page 5 (06/06) Bottom Horizontal Contribution Chart
       try {
         new Chart(document.getElementById('chartPage5Contrib'), {
           type: 'bar',
@@ -1806,7 +1840,7 @@
               data: [0.18, 0.03, 0.02, 0.02, -0.18],
               backgroundColor: function(ctx) { return ctx.raw >= 0 ? ACCENT : INK; },
               borderRadius: 0,
-              barThickness: 18
+              barThickness: 20
             }]
           },
           options: {
@@ -1815,7 +1849,7 @@
             maintainAspectRatio: false,
             devicePixelRatio: 2,
             animation: false,
-            layout: { padding: { top: 4, right: 48, bottom: 4, left: 4 } },
+            layout: { padding: { top: 4, right: 32, bottom: 4, left: 4 } },
             plugins: {
               legend: { display: false },
               tooltip: {
@@ -1825,23 +1859,23 @@
             },
             scales: {
               x: {
-                min: -0.26,
-                max: 0.26,
+                min: -0.32,
+                max: 0.32,
                 grid: {
                   color: function(ctx) { return ctx.tick.value === 0 ? INK : GRID; },
                   lineWidth: function(ctx) { return ctx.tick.value === 0 ? 1.5 : 1; }
                 },
                 border: { color: INK },
-                ticks: { stepSize: 0.1, font: { size: 11 }, callback: function(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; } }
+                ticks: { stepSize: 0.1, font: { size: 11.5 }, callback: function(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; } }
               },
               y: {
                 grid: { display: false },
                 border: { color: INK },
-                ticks: { font: { size: 12, weight: '600' } }
+                ticks: { font: { size: 12.5, weight: '600' } }
               }
             }
           },
-          plugins: [makeBarLabelPlugin(2, 6)]
+          plugins: [makeBarLabelPlugin(2, 8)]
         });
       } catch (e) {}
     }
