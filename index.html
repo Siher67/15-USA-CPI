@@ -149,6 +149,30 @@
       flex-shrink: 0;
     }
 
+    .legend-toggle {
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 2px 4px;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .legend-toggle:hover {
+      opacity: 0.75;
+    }
+
+    .legend-toggle.is-hidden {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
     /* ==================== COVER (01/06) ==================== */
     .cover-layout {
       flex: 1;
@@ -1119,9 +1143,9 @@
           <div class="p3-chart-box">
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
               <span style="font-size:15.5px; font-weight:700;">實際 vs. 道瓊預期（分軸比較）</span>
-              <span style="font-size:13.5px; color:var(--ink-sub); display:inline-flex; gap:12px;">
-                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--gray-light);"></span>道瓊</span>
-                <span class="wb-legend-item"><span class="wb-swatch" style="background:var(--ink);"></span>實際</span>
+              <span style="font-size:13.5px; color:var(--ink-sub); display:inline-flex; gap:10px;">
+                <button type="button" class="legend-toggle" onclick="togglePage3Dataset(0, this)"><span class="wb-swatch" style="background:var(--gray-light);"></span>道瓊</button>
+                <button type="button" class="legend-toggle" onclick="togglePage3Dataset(1, this)"><span class="wb-swatch" style="background:var(--ink);"></span>實際</button>
               </span>
             </div>
             <div class="p3-split-charts">
@@ -1359,6 +1383,17 @@
     var currentIndex = 0;
     var slides = [];
     var dotBtns = [];
+    var chartPage3Instances = [];
+
+    function togglePage3Dataset(dsIdx, btn) {
+      if (!chartPage3Instances.length) return;
+      var willShow = !chartPage3Instances[0].isDatasetVisible(dsIdx);
+      chartPage3Instances.forEach(function(ch) {
+        ch.setDatasetVisibility(dsIdx, willShow);
+        ch.update();
+      });
+      if (btn) btn.classList.toggle('is-hidden', !willShow);
+    }
 
     function scaleDeck() {
       var deck = document.getElementById('deck');
@@ -1448,13 +1483,16 @@
         return {
           id: 'barValueLabels_' + decimals + '_' + fontSize,
           afterDatasetsDraw: function(chart) {
+            if (!chart.isDatasetVisible(0)) return;
             var ctx = chart.ctx;
             var meta = chart.getDatasetMeta(0);
+            if (meta.hidden) return;
             ctx.save();
             ctx.font = "700 " + fontSize + "px 'Inter', 'Noto Sans TC', sans-serif";
             ctx.textBaseline = 'middle';
             meta.data.forEach(function(bar, idx) {
               var val = chart.data.datasets[0].data[idx];
+              if (val === null || val === undefined) return;
               var text = (val > 0 ? '+' : '') + val.toFixed(decimals) + '%';
               ctx.fillStyle = val >= 0 ? ACCENT : INK;
               if (val >= 0) {
@@ -1474,35 +1512,44 @@
         id: 'page2Labels',
         afterDatasetsDraw: function(chart) {
           var ctx = chart.ctx;
-          var barMeta = chart.getDatasetMeta(0);
-          var lineMeta = chart.getDatasetMeta(1);
           ctx.save();
 
-          ctx.font = "700 14.5px 'Inter', 'Noto Sans TC', sans-serif";
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          barMeta.data.forEach(function(bar, idx) {
-            var val = chart.data.datasets[0].data[idx];
-            var text = '+' + val.toFixed(1) + '%';
-            ctx.fillStyle = idx === 3 ? BG : INK;
-            ctx.fillText(text, bar.x, bar.base - 12);
-          });
+          if (chart.isDatasetVisible(0)) {
+            var barMeta = chart.getDatasetMeta(0);
+            if (!barMeta.hidden) {
+              ctx.font = "700 14.5px 'Inter', 'Noto Sans TC', sans-serif";
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              barMeta.data.forEach(function(bar, idx) {
+                var val = chart.data.datasets[0].data[idx];
+                if (val === null || val === undefined) return;
+                var text = '+' + val.toFixed(1) + '%';
+                ctx.fillStyle = idx === 3 ? BG : INK;
+                ctx.fillText(text, bar.x, bar.base - 12);
+              });
+            }
+          }
 
-          ctx.font = "700 15px 'Inter', 'Noto Sans TC', sans-serif";
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          lineMeta.data.forEach(function(pt, idx) {
-            var val = chart.data.datasets[1].data[idx];
-            if (val === null || val === undefined) return;
-            var text = val.toFixed(1) + '%';
-            var tw = ctx.measureText(text).width;
-            var lx = pt.x;
-            var ly = pt.y - 20;
-            ctx.fillStyle = BG;
-            ctx.fillRect(lx - tw / 2 - 5, ly - 10, tw + 10, 20);
-            ctx.fillStyle = ACCENT;
-            ctx.fillText(text, lx, ly);
-          });
+          if (chart.isDatasetVisible(1)) {
+            var lineMeta = chart.getDatasetMeta(1);
+            if (!lineMeta.hidden) {
+              ctx.font = "700 15px 'Inter', 'Noto Sans TC', sans-serif";
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              lineMeta.data.forEach(function(pt, idx) {
+                var val = chart.data.datasets[1].data[idx];
+                if (val === null || val === undefined) return;
+                var text = val.toFixed(1) + '%';
+                var tw = ctx.measureText(text).width;
+                var lx = pt.x;
+                var ly = pt.y - 20;
+                ctx.fillStyle = BG;
+                ctx.fillRect(lx - tw / 2 - 5, ly - 10, tw + 10, 20);
+                ctx.fillStyle = ACCENT;
+                ctx.fillText(text, lx, ly);
+              });
+            }
+          }
 
           ctx.restore();
         }
@@ -1516,14 +1563,18 @@
             ctx.save();
             ctx.font = "700 13px 'Inter', 'Noto Sans TC', sans-serif";
             ctx.textAlign = 'center';
+            var bothVisible = chart.isDatasetVisible(0) && chart.isDatasetVisible(1);
             chart.data.datasets.forEach(function(ds, dsIdx) {
+              if (!chart.isDatasetVisible(dsIdx)) return;
               var meta = chart.getDatasetMeta(dsIdx);
+              if (meta.hidden) return;
               meta.data.forEach(function(bar, idx) {
                 var val = ds.data[idx];
+                if (val === null || val === undefined) return;
                 var text = (showPlus && val > 0 ? '+' : '') + val.toFixed(1) + '%';
                 var isHighlight = (dsIdx === 1 && idx === highlightIdx);
                 ctx.fillStyle = isHighlight ? ACCENT : (dsIdx === 0 ? '#5C5A54' : INK);
-                var xShift = (dsIdx === 0) ? -6 : 6;
+                var xShift = bothVisible ? ((dsIdx === 0) ? -6 : 6) : 0;
                 if (val >= 0) {
                   ctx.textBaseline = 'bottom';
                   ctx.fillText(text, bar.x + xShift, bar.y - 5);
@@ -1546,12 +1597,14 @@
           ctx.font = "700 13.5px 'Inter', 'Noto Sans TC', sans-serif";
           ctx.textAlign = 'center';
           [0, 1].forEach(function(dsIdx) {
+            if (!chart.isDatasetVisible(dsIdx)) return;
             var meta = chart.getDatasetMeta(dsIdx);
+            if (meta.hidden) return;
             var ds = chart.data.datasets[dsIdx];
             [6, 7].forEach(function(idx) {
               var pt = meta.data[idx];
               var val = ds.data[idx];
-              if (!pt || val === null) return;
+              if (!pt || val === null || val === undefined) return;
               ctx.fillStyle = dsIdx === 0 ? INK : ACCENT;
               var yOffset = dsIdx === 0 ? -14 : 18;
               ctx.fillText(val.toFixed(1) + '%', pt.x, pt.y + yOffset);
@@ -1657,7 +1710,9 @@
               legend: {
                 position: 'top',
                 align: 'start',
-                labels: { boxWidth: 18, padding: 18, font: { size: 14.5, weight: '700' } }
+                labels: { boxWidth: 18, padding: 18, font: { size: 14.5, weight: '700' } },
+                onHover: function(e) { if (e && e.native && e.native.target) e.native.target.style.cursor = 'pointer'; },
+                onLeave: function(e) { if (e && e.native && e.native.target) e.native.target.style.cursor = 'default'; }
               },
               tooltip: { backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0 }
             },
@@ -1695,7 +1750,7 @@
 
       // Page 3 Left Mini-Chart: YoY (%)
       try {
-        new Chart(document.getElementById('chartPage3YoY'), {
+        chartPage3Instances.push(new Chart(document.getElementById('chartPage3YoY'), {
           type: 'bar',
           data: {
             labels: ['整體年增', '核心年增'],
@@ -1729,12 +1784,12 @@
             }
           },
           plugins: [makeSplitBarLabels(false, -1)]
-        });
+        }));
       } catch (e) {}
 
       // Page 3 Right Mini-Chart: MoM (%) Zoomed In
       try {
-        new Chart(document.getElementById('chartPage3MoM'), {
+        chartPage3Instances.push(new Chart(document.getElementById('chartPage3MoM'), {
           type: 'bar',
           data: {
             labels: ['整體月增', '核心月增'],
@@ -1771,7 +1826,7 @@
             }
           },
           plugins: [makeSplitBarLabels(true, 1)]
-        });
+        }));
       } catch (e) {}
 
       // Page 5 Top Line Chart (YoY Forecast)
@@ -1827,7 +1882,13 @@
             interaction: { mode: 'index', intersect: false },
             layout: { padding: { top: 10, right: 28, bottom: 4, left: 4 } },
             plugins: {
-              legend: { position: 'top', align: 'start', labels: { boxWidth: 16, font: { size: 13.5, weight: '700' }, padding: 14 } },
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: { boxWidth: 16, font: { size: 13.5, weight: '700' }, padding: 14 },
+                onHover: function(e) { if (e && e.native && e.native.target) e.native.target.style.cursor = 'pointer'; },
+                onLeave: function(e) { if (e && e.native && e.native.target) e.native.target.style.cursor = 'default'; }
+              },
               tooltip: {
                 backgroundColor: INK, titleColor: BG, bodyColor: BG, cornerRadius: 0,
                 callbacks: {
